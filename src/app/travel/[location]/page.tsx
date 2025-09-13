@@ -93,25 +93,23 @@ export default function TravelClientPage({
                   key={index}
                   className="md:basis-1/2 lg:basis-1/3"
                 >
-                  <div className="p-1">
-                    <Card className="shadow-lg overflow-hidden flex flex-col h-full">
-                      <div className="relative aspect-video w-full">
-                        <Image
-                          src={fact.imageUrl}
-                          alt={`Fun fact about ${location}`}
-                          width={600}
-                          height={400}
-                          className="object-cover w-full h-full"
-                          data-ai-hint={fact.imageHint}
-                        />
-                      </div>
-                      <CardContent className="p-4 flex-1">
-                        <p className="text-sm text-muted-foreground">
-                          {fact.text}
-                        </p>
-                      </CardContent>
-                    </Card>
-                  </div>
+                  <Card className="shadow-lg overflow-hidden flex flex-col h-full m-1">
+                    <div className="relative aspect-video w-full">
+                      <Image
+                        src={fact.imageUrl}
+                        alt={`Fun fact about ${location}`}
+                        width={600}
+                        height={400}
+                        className="object-cover w-full h-full"
+                        data-ai-hint={fact.imageHint}
+                      />
+                    </div>
+                    <CardContent className="p-4 flex-1">
+                      <p className="text-sm text-muted-foreground">
+                        {fact.text}
+                      </p>
+                    </CardContent>
+                  </Card>
                 </CarouselItem>
               ))}
             </CarouselContent>
