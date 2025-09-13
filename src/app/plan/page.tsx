@@ -117,7 +117,7 @@ export default function PlanPage() {
                   
                   <div className="space-y-3">
                     <Label className="font-medium text-sm">Trip Pace</Label>
-                     <RadioGroup defaultValue="Moderate" name="tripPace" className="flex space-x-4">
+                     <RadioGroup defaultValue="Moderate" name="tripPace" className="flex flex-wrap gap-x-4 gap-y-2">
                         <div className="flex items-center space-x-2">
                             <RadioGroupItem value="Relaxed" id="r1" />
                             <Label htmlFor="r1" className="font-normal">Relaxed</Label>
