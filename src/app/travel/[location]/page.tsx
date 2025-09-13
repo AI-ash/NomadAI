@@ -44,7 +44,7 @@ function AIGeneratedContent({ overview }: { overview: LocationOverview }) {
                   <item.icon className="h-6 w-6 text-accent" />
                   <CardTitle className="font-headline text-xl">{item.title}</CardTitle>
                 </CardHeader>
-                <CardContent className="flex flex-col flex-1 p-4">
+                <CardContent className="flex flex-col flex-1 p-4 pt-0">
                   <div className="relative h-48 w-full mb-4 rounded-md overflow-hidden">
                     <Image
                       src={item.imageUrl}

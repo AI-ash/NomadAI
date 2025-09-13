@@ -82,17 +82,17 @@ export default function HighlightsBrowser({ location, highlights }: { location: 
                   <ShoppingBag className="mr-2 h-4 w-4" /> Shopping
                 </TabsTrigger>
               </TabsList>
-              <TabsContent value="attractions" className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+              <TabsContent value="attractions" className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {highlights?.attractions.map((item) => (
                   <HighlightCard key={item.id} highlight={item} />
                 ))}
               </TabsContent>
-              <TabsContent value="restaurants" className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+              <TabsContent value="restaurants" className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {highlights?.restaurants.map((item) => (
                   <HighlightCard key={item.id} highlight={item} />
                 ))}
               </TabsContent>
-              <TabsContent value="shopping" className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+              <TabsContent value="shopping" className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {highlights?.shopping.map((item) => (
                   <HighlightCard key={item.id} highlight={item} />
                 ))}
