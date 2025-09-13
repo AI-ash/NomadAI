@@ -10,7 +10,8 @@ import {
   signOut as firebaseSignOut,
   AuthError
 } from "firebase/auth";
-import { auth } from "@/lib/firebase-client";
+import { doc, setDoc, serverTimestamp } from "firebase/firestore";
+import { auth, db } from "@/lib/firebase-client";
 
 // Define a more specific error type for auth functions
 type AuthResult = { success: true } | { success: false; error: string };
@@ -48,8 +49,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
           return 'Please enter a valid email address.';
         case 'auth/weak-password':
           return 'The password is too weak. Please use at least 6 characters.';
-        case 'auth/wrong-password':
         case 'auth/user-not-found':
+        case 'auth/wrong-password':
            return 'Invalid email or password. Please try again.';
         default:
           return 'An unexpected error occurred. Please try again.';
@@ -60,7 +61,15 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const signUp = async (email: string, pass: string): Promise<AuthResult> => {
     try {
-      await createUserWithEmailAndPassword(auth, email, pass);
+      const userCredential = await createUserWithEmailAndPassword(auth, email, pass);
+      const user = userCredential.user;
+
+      // Create a user document in Firestore
+      await setDoc(doc(db, "users", user.uid), {
+        email: user.email,
+        createdAt: serverTimestamp(),
+      });
+
       return { success: true };
     } catch (error) {
       return { success: false, error: getErrorMessage(error) };
