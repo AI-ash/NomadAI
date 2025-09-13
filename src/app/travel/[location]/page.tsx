@@ -1,22 +1,14 @@
+// src/app/travel/[location]/page.tsx
 'use client';
-import { Suspense, useEffect } from 'react';
+import { useEffect } from 'react';
 import Image from 'next/image';
-import {
-  generateLocationOverview,
-  LocationOverview,
-} from '@/ai/flows/generate-location-overview';
+import type { LocationOverview } from '@/ai/flows/generate-location-overview';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Lightbulb, ScrollText } from 'lucide-react';
 import HighlightsBrowser from '@/components/highlights-browser';
-import { Skeleton } from '@/components/ui/skeleton';
 import { useTripStore } from '@/store/use-trip-store';
 
-
-function AIGeneratedContent({
-  overview,
-}: {
-  overview: LocationOverview;
-}) {
+function AIGeneratedContent({ overview }: { overview: LocationOverview }) {
   return (
     <>
       <Card className="shadow-lg overflow-hidden">
@@ -46,7 +38,7 @@ function AIGeneratedContent({
           </CardTitle>
         </CardHeader>
         <CardContent>
-           <div className="relative h-48 w-full mb-4 rounded-md overflow-hidden">
+          <div className="relative h-48 w-full mb-4 rounded-md overflow-hidden">
             <Image
               src={overview.history.imageUrl}
               alt="Historical visual"
@@ -65,61 +57,21 @@ function AIGeneratedContent({
   );
 }
 
-function AIInfoSkeleton() {
-  return (
-    <div className="space-y-8">
-      <Card>
-        <CardHeader>
-          <Skeleton className="h-6 w-32" />
-        </CardHeader>
-        <CardContent>
-          <Skeleton className="h-48 w-full mb-4" />
-          <Skeleton className="h-4 w-full" />
-          <Skeleton className="h-4 w-3/4 mt-2" />
-        </CardContent>
-      </Card>
-      <Card>
-        <CardHeader>
-          <Skeleton className="h-6 w-48" />
-        </CardHeader>
-        <CardContent>
-          <Skeleton className="h-48 w-full mb-4" />
-          <Skeleton className="h-4 w-full" />
-          <Skeleton className="h-4 w-full mt-2" />
-          <Skeleton className="h-4 w-5/6 mt-2" />
-        </CardContent>
-      </Card>
-      <Skeleton className="h-[400px] w-full" />
-    </div>
-  );
-}
-
-async function LocationInformation({ location }: { location: string }) {
-  const overview = await generateLocationOverview({ location });
-  return (
-    <>
-      <div className="lg:col-span-2">
-        <HighlightsBrowser location={location} highlights={overview.highlights} />
-      </div>
-      <div className="lg:col-span-1 space-y-8">
-        <AIGeneratedContent overview={overview} />
-      </div>
-    </>
-  );
-}
-
-export default function TravelPage({
-  params,
+export default function TravelClientPage({
+  location,
+  overview,
 }: {
-  params: { location: string };
+  location: string;
+  overview: LocationOverview;
 }) {
-  const location = decodeURIComponent(params.location);
-  const setLocation = useTripStore(state => state.setLocation);
+  const setLocation = useTripStore((state) => state.setLocation);
 
   useEffect(() => {
-    setLocation(location);
+    // Set the location in the global store when the page loads
+    if (location) {
+      setLocation(location);
+    }
   }, [location, setLocation]);
-
 
   return (
     <div className="container py-8">
@@ -133,16 +85,15 @@ export default function TravelPage({
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <Suspense fallback={
-          <>
-            <div className="lg:col-span-2">
-              <Skeleton className="h-[600px] w-full" />
-            </div>
-            <AIInfoSkeleton />
-          </>
-        }>
-          <LocationInformation location={location} />
-        </Suspense>
+        <div className="lg:col-span-2">
+          <HighlightsBrowser
+            location={location}
+            highlights={overview.highlights}
+          />
+        </div>
+        <div className="lg:col-span-1 space-y-8">
+          <AIGeneratedContent overview={overview} />
+        </div>
       </div>
     </div>
   );
