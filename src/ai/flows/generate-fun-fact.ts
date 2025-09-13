@@ -11,21 +11,23 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
-const GenerateFunFactInputSchema = z.string().describe('The location to generate a fun fact about.');
+const GenerateFunFactInputSchema = z.object({
+  location: z.string().describe('The location to generate a fun fact about.'),
+});
 export type GenerateFunFactInput = z.infer<typeof GenerateFunFactInputSchema>;
 
 const GenerateFunFactOutputSchema = z.string().describe('A fun fact about the specified location.');
 export type GenerateFunFactOutput = z.infer<typeof GenerateFunFactOutputSchema>;
 
-export async function generateFunFact(location: GenerateFunFactInput): Promise<GenerateFunFactOutput> {
-  return generateFunFactFlow(location);
+export async function generateFunFact(location: string): Promise<GenerateFunFactOutput> {
+  return generateFunFactFlow({location});
 }
 
 const generateFunFactPrompt = ai.definePrompt({
   name: 'generateFunFactPrompt',
   input: {schema: GenerateFunFactInputSchema},
   output: {schema: GenerateFunFactOutputSchema},
-  prompt: `Tell me a surprising and interesting fun fact about {{location}}.`,
+  prompt: `Tell me a surprising and interesting fun fact about {{{location}}}.`,
 });
 
 const generateFunFactFlow = ai.defineFlow(
@@ -34,8 +36,8 @@ const generateFunFactFlow = ai.defineFlow(
     inputSchema: GenerateFunFactInputSchema,
     outputSchema: GenerateFunFactOutputSchema,
   },
-  async location => {
-    const {output} = await generateFunFactPrompt(location);
+  async input => {
+    const {output} = await generateFunFactPrompt(input);
     return output!;
   }
 );
