@@ -108,7 +108,7 @@ async function LocationInformation({ location }: { location: string }) {
   );
 }
 
-export default function TravelPage({
+export default async function TravelPage({
   params,
 }: {
   params: { location: string };

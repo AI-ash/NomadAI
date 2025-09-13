@@ -11,7 +11,7 @@
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
 
-export const GetLocationFromCoordsInputSchema = z.object({
+const GetLocationFromCoordsInputSchema = z.object({
   latitude: z.number().describe('The latitude of the location.'),
   longitude: z.number().describe('The longitude of the location.'),
 });
@@ -19,7 +19,7 @@ export type GetLocationFromCoordsInput = z.infer<
   typeof GetLocationFromCoordsInputSchema
 >;
 
-export const GetLocationFromCoordsOutputSchema = z.object({
+const GetLocationFromCoordsOutputSchema = z.object({
   city: z.string().describe('The city name for the given coordinates.'),
 });
 export type GetLocationFromCoordsOutput = z.infer<
