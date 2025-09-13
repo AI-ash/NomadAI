@@ -74,7 +74,7 @@ export default function HighlightsBrowser({ location, highlights }: { location: 
                 </TabsTrigger>
                 <TabsTrigger value="shopping">
                   <ShoppingBag className="mr-2 h-4 w-4" /> Shopping
-                </TabsTagger>
+                </TabsTrigger>
               </TabsList>
               <TabsContent value="attractions" className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
                 {highlights?.attractions.map((item) => (
