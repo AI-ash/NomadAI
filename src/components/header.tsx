@@ -4,7 +4,6 @@
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import { Plane, BookOpenCheck } from "lucide-react";
-import { SignIn } from "./sign-in";
 import { Button } from "./ui/button";
 import { useTripStore } from "@/store/use-trip-store";
 import type { Highlight } from "@/ai/flows/generate-location-overview";
@@ -41,7 +40,6 @@ export default function Header() {
               </Link>
             </Button>
           )}
-          <SignIn />
         </nav>
       </div>
     </header>
