@@ -5,7 +5,7 @@
  *
  * This flow generates:
  * - A brief history of the location.
- * - A fun fact.
+ * - A list of fun facts.
  * - Highlights including attractions, restaurants, and shopping spots, complete with image placeholders and details URLs.
  *
  * @exports generateLocationOverview - The main function to trigger the location overview generation.
@@ -48,6 +48,12 @@ const HighlightsSchema = z.object({
 });
 export type Highlights = z.infer<typeof HighlightsSchema>;
 
+const FunFactSchema = z.object({
+  text: z.string().describe('A surprising and interesting fun fact about the location.'),
+  imageUrl: z.string().describe("A placeholder image URL from picsum.photos for the fun fact section, size 600x400."),
+  imageHint: z.string().describe('One or two keywords for a real image search related to the fun fact.')
+});
+
 const LocationOverviewOutputSchema = z.object({
   location: z.string().describe('The location that was used to generate this overview.'),
   history: z.object({
@@ -55,11 +61,7 @@ const LocationOverviewOutputSchema = z.object({
     imageUrl: z.string().describe("A placeholder image URL from picsum.photos for the history section, size 600x400."),
     imageHint: z.string().describe('One or two keywords for a real image search related to the history.')
   }),
-  funFact: z.object({
-    text: z.string().describe('A surprising and interesting fun fact about the location.'),
-    imageUrl: z.string().describe("A placeholder image URL from picsum.photos for the fun fact section, size 600x400."),
-    imageHint: z.string().describe('One or two keywords for a real image search related to the fun fact.')
-  }),
+  funFacts: z.array(FunFactSchema).describe('A list of 2-3 surprising and interesting fun facts about the location.'),
   highlights: HighlightsSchema,
 });
 export type LocationOverview = z.infer<typeof LocationOverviewOutputSchema>;
@@ -82,7 +84,7 @@ const locationOverviewPrompt = ai.definePrompt({
         - A brief, engaging history of the location (2-3 paragraphs) as 'text'.
         - A picsum.photos URL (https://picsum.photos/seed/{seed}/600/400) for a relevant historical image as 'imageUrl'.
         - A 1-2 word image hint for a real photo as 'imageHint'.
-    2.  **Fun Fact**: An object containing:
+    2.  **Fun Facts**: A list of 2-3 objects, each containing:
         - A single, surprising, and interesting fun fact as 'text'.
         - A picsum.photos URL (https://picsum.photos/seed/{seed}/600/400) for a relevant image as 'imageUrl'.
         - A 1-2 word image hint for a real photo as 'imageHint'.

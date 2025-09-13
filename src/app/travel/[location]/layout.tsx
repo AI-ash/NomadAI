@@ -6,8 +6,14 @@ import TravelClientPage from './page';
 function AIInfoSkeleton() {
   return (
     <div className="space-y-8">
-       <div className="w-full">
-        <Skeleton className="h-[400px] w-full" />
+      {/* History Skeleton */}
+      <div className="w-full">
+        <Skeleton className="h-96 w-full rounded-lg" />
+      </div>
+      {/* Fun Facts Skeleton */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <Skeleton className="h-64 w-full rounded-lg" />
+        <Skeleton className="h-64 w-full rounded-lg" />
       </div>
     </div>
   );
