@@ -48,9 +48,9 @@ function AIGeneratedContent({ overview }: { overview: LocationOverview }) {
               sizes="(max-width: 1024px) 100vw, 33vw"
             />
           </div>
-          <p className="text-muted-foreground max-h-48 overflow-y-auto">
+          <div className="prose prose-sm dark:prose-invert max-h-48 overflow-y-auto text-muted-foreground">
             {overview.history.text}
-          </p>
+          </div>
         </CardContent>
       </Card>
     </>

@@ -22,21 +22,21 @@ function HighlightCard({ highlight }: { highlight: Highlight }) {
   };
 
   return (
-    <Card className="overflow-hidden group flex flex-col">
-        <div className="relative h-40 w-full">
+    <Card className="overflow-hidden group flex flex-col shadow-md hover:shadow-xl transition-shadow duration-300">
+        <div className="relative h-48 w-full overflow-hidden">
           <Image
             src={highlight.imageUrl}
             alt={highlight.title}
             fill
-            className="object-cover"
+            className="object-cover transition-transform duration-300 group-hover:scale-105"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             data-ai-hint={highlight.imageHint}
           />
         </div>
         <CardContent className="p-4 flex-1 flex flex-col justify-between">
           <div className="space-y-2">
-            <h3 className="font-bold text-xl font-headline">{highlight.title}</h3>
-            <p className="text-sm text-muted-foreground min-h-[40px]">{highlight.teaser}</p>
+            <h3 className="font-bold text-lg font-headline leading-tight">{highlight.title}</h3>
+            <p className="text-sm text-muted-foreground min-h-[60px]">{highlight.teaser}</p>
           </div>
           <div className="flex justify-between items-center pt-4">
             <Button asChild variant="ghost" size="sm" className="-ml-3">
@@ -46,7 +46,7 @@ function HighlightCard({ highlight }: { highlight: Highlight }) {
               </Link>
             </Button>
             <Button
-              variant={isSelected ? 'default' : 'outline'}
+              variant={isSelected ? 'secondary' : 'outline'}
               size="sm"
               onClick={handleToggle}
               className="transition-colors"
@@ -79,17 +79,17 @@ export default function HighlightsBrowser({ location, highlights }: { location: 
                   <ShoppingBag className="mr-2 h-4 w-4" /> Shopping
                 </TabsTrigger>
               </TabsList>
-              <TabsContent value="attractions" className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+              <TabsContent value="attractions" className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
                 {highlights?.attractions.map((item) => (
                   <HighlightCard key={item.id} highlight={item} />
                 ))}
               </TabsContent>
-              <TabsContent value="restaurants" className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+              <TabsContent value="restaurants" className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
                 {highlights?.restaurants.map((item) => (
                   <HighlightCard key={item.id} highlight={item} />
                 ))}
               </TabsContent>
-              <TabsContent value="shopping" className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+              <TabsContent value="shopping" className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
                 {highlights?.shopping.map((item) => (
                   <HighlightCard key={item.id} highlight={item} />
                 ))}

@@ -54,7 +54,7 @@ export default function PlanPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
         <div className="md:col-span-1 space-y-6">
-          <Card>
+          <Card className="shadow-lg">
             <CardHeader>
               <CardTitle>Your Trip Details</CardTitle>
               <CardDescription>
@@ -62,7 +62,7 @@ export default function PlanPage() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <form action={formAction} className="space-y-4">
+              <form action={formAction} className="space-y-6">
                 <Input type="hidden" name="location" value={location} />
                 {highlights.map((h) => (
                   <Input type="hidden" key={h.id} name="highlights" value={h.title} />
@@ -71,12 +71,12 @@ export default function PlanPage() {
                 {date?.to && <Input type="hidden" name="endDate" value={format(date.to, 'yyyy-MM-dd')} />}
                 
                 <div>
-                  <h3 className="font-medium mb-2">Location</h3>
-                  <p className="text-muted-foreground">{location || 'No location selected'}</p>
+                  <Label className="font-medium text-sm">Location</Label>
+                  <p className="text-muted-foreground mt-1">{location || 'No location selected'}</p>
                 </div>
 
                 <div className="space-y-2">
-                  <h3 className="font-medium">Trip Dates</h3>
+                  <Label className="font-medium text-sm">Trip Dates</Label>
                     <Popover>
                       <PopoverTrigger asChild>
                         <Button
@@ -115,36 +115,38 @@ export default function PlanPage() {
                     </Popover>
                   </div>
                   
-                  <div className="space-y-2">
-                    <h3 className="font-medium">Trip Pace</h3>
+                  <div className="space-y-3">
+                    <Label className="font-medium text-sm">Trip Pace</Label>
                      <RadioGroup defaultValue="Moderate" name="tripPace" className="flex space-x-4">
                         <div className="flex items-center space-x-2">
                             <RadioGroupItem value="Relaxed" id="r1" />
-                            <Label htmlFor="r1">Relaxed</Label>
+                            <Label htmlFor="r1" className="font-normal">Relaxed</Label>
                         </div>
                         <div className="flex items-center space-x-2">
                             <RadioGroupItem value="Moderate" id="r2" />
-                            <Label htmlFor="r2">Moderate</Label>
+                            <Label htmlFor="r2" className="font-normal">Moderate</Label>
                         </div>
                         <div className="flex items-center space-x-2">
                             <RadioGroupItem value="Packed" id="r3" />
-                            <Label htmlFor="r3">Packed</Label>
+                            <Label htmlFor="r3" className="font-normal">Packed</Label>
                         </div>
                     </RadioGroup>
                   </div>
                 
                 <div>
-                    <h3 className="font-medium mb-2">Selected Highlights ({highlights.length})</h3>
+                    <Label className="font-medium text-sm mb-2">Selected Highlights ({highlights.length})</Label>
                     {highlights.length > 0 ? (
-                        <ul className="list-disc list-inside text-muted-foreground space-y-1 max-h-48 overflow-y-auto">
-                            {highlights.map(h => <li key={h.id}>{h.title}</li>)}
-                        </ul>
+                        <div className="mt-2 rounded-md border max-h-48 overflow-y-auto">
+                            <ul className="divide-y divide-border text-sm text-muted-foreground">
+                                {highlights.map(h => <li key={h.id} className="px-3 py-2">{h.title}</li>)}
+                            </ul>
+                        </div>
                     ) : (
-                        <p className="text-sm text-muted-foreground">Go back to a travel page to select some highlights!</p>
+                        <p className="text-sm text-muted-foreground mt-2">Go back to a travel page to select some highlights!</p>
                     )}
                 </div>
 
-                <SubmitButton disabled={highlights.length === 0 || !location}>
+                <SubmitButton disabled={highlights.length === 0 || !location} className="w-full bg-accent hover:bg-accent/90 text-accent-foreground">
                   Generate Itinerary
                 </SubmitButton>
               </form>
@@ -153,7 +155,7 @@ export default function PlanPage() {
         </div>
 
         <div className="md:col-span-2">
-            <Card className="h-full">
+            <Card className="h-full shadow-lg">
               <CardHeader>
                 <CardTitle>Your Personalized Itinerary</CardTitle>
                 <CardDescription>
@@ -169,10 +171,10 @@ export default function PlanPage() {
                   </Alert>
                 )}
                 {state.itinerary?.note && (
-                   <Alert className="mb-6 bg-blue-50 border-blue-200">
-                    <Info className="h-4 w-4 text-blue-600" />
-                    <AlertTitle className="text-blue-800">A Note on Your Itinerary</AlertTitle>
-                    <AlertDescription className="text-blue-700">
+                   <Alert className="mb-6 bg-primary/10 border-primary/20">
+                    <Info className="h-4 w-4 text-primary" />
+                    <AlertTitle className="text-primary/90">A Note on Your Itinerary</AlertTitle>
+                    <AlertDescription className="text-primary/80">
                       {state.itinerary.note}
                     </AlertDescription>
                   </Alert>

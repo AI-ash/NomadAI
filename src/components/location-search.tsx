@@ -65,7 +65,7 @@ export default function LocationSearch() {
   };
 
   return (
-    <Card className="mt-8 w-full max-w-md bg-card/80 backdrop-blur-sm border-white/20 text-card-foreground">
+    <Card className="mt-8 w-full max-w-md bg-card/90 backdrop-blur-sm border-white/20 text-card-foreground shadow-2xl">
       <CardHeader>
         <CardTitle className="text-center text-xl font-headline">
           Where to next?
@@ -90,7 +90,7 @@ export default function LocationSearch() {
               variant="outline"
               onClick={handleGeolocate}
               disabled={isLocating}
-              className="w-1/3 bg-card/80 border-white/40"
+              className="w-1/3"
             >
               {isLocating ? (
                 <Loader2 className="animate-spin" />
