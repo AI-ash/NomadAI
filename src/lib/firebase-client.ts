@@ -1,11 +1,9 @@
 // src/lib/firebase-client.ts
-import { initializeApp, getApps } from "firebase/app";
-import { getAuth, GoogleAuthProvider } from "firebase/auth";
+import { initializeApp, getApps, getApp, FirebaseApp } from "firebase/app";
+import { getAuth, GoogleAuthProvider, Auth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 
-
 // Your web app's Firebase configuration.
-// This is a public configuration and it's safe to be exposed on the client-side.
 const firebaseConfig = {
   projectId: "studio-2693852039-79f93",
   appId: "1:365925704877:web:e0b4fe08e8c5492bc51224",
@@ -16,10 +14,15 @@ const firebaseConfig = {
 };
 
 // Initialize Firebase
-const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApps()[0];
+let app: FirebaseApp;
+if (getApps().length === 0) {
+  app = initializeApp(firebaseConfig);
+} else {
+  app = getApp();
+}
+
 const auth = getAuth(app);
 const googleProvider = new GoogleAuthProvider();
 const db = getFirestore(app);
 
-
-export { auth, googleProvider, db };
+export { auth, googleProvider, db, app };

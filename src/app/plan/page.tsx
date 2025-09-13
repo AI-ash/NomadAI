@@ -19,17 +19,12 @@ import { cn } from '@/lib/utils';
 import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import ItineraryTimeline from '@/components/itinerary-timeline';
-import TripHistory from '@/components/trip-history';
-import { useAuth } from '@/hooks/use-auth-client';
-import { doc, setDoc, serverTimestamp } from 'firebase/firestore';
-import { db } from '@/lib/firebase-client';
 
 const initialState = {};
 
 export default function PlanPage() {
   const [state, formAction] = useActionState(getPersonalizedItinerary, initialState);
   const { location, highlights, setLocation } = useTripStore();
-  const { user } = useAuth();
   const [isClient, setIsClient] = useState(false);
   const [date, setDate] = useState<DateRange | undefined>({
     from: new Date(),
@@ -43,28 +38,6 @@ export default function PlanPage() {
         setLocation(storedLocation);
     }
   }, [setLocation]);
-  
-  useEffect(() => {
-    async function saveItinerary() {
-      if (state.itinerary && user) {
-        try {
-          const tripData = {
-            userId: user.uid,
-            location: location,
-            itinerary: state.itinerary,
-            createdAt: serverTimestamp(),
-            startDate: date?.from ? format(date.from, 'yyyy-MM-dd') : null,
-            endDate: date?.to ? format(date.to, 'yyyy-MM-dd') : (date?.from ? format(date.from, 'yyyy-MM-dd') : null),
-          };
-          // Create a new document with a unique ID
-          await setDoc(doc(db, "trips", `${user.uid}_${Date.now()}`), tripData);
-        } catch (error) {
-          console.error("Error saving itinerary to Firestore: ", error);
-        }
-      }
-    }
-    saveItinerary();
-  }, [state.itinerary, user, location, date]);
 
   if (!isClient) {
     return null; // or a loading skeleton
@@ -181,7 +154,6 @@ export default function PlanPage() {
               </form>
             </CardContent>
           </Card>
-          {user && <TripHistory />}
         </div>
 
         <div className="md:col-span-2">
