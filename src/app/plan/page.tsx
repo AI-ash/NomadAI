@@ -195,8 +195,7 @@ export default function PlanPage() {
                     <AlertTitle className="text-blue-800 dark:text-blue-300">A Note on Your Itinerary</AlertTitle>
                     <AlertDescription className="text-blue-700 dark:text-blue-400">
                       {state.itinerary.note}
-                    </Aler
-tDescription>
+                    </AlertDescription>
                   </Alert>
                 )}
                 {state.itinerary ? (
