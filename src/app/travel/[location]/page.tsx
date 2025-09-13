@@ -13,7 +13,27 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from '@/components/ui/carousel';
-import type { LocationOverview } from '@/ai/flows/generate-location-overview';
+
+// This type must be defined here as it can't be exported from a 'use server' file.
+export interface LocationOverview {
+  location: string;
+  history: {
+    text: string;
+    imageUrl: string;
+    imageHint: string;
+  };
+  funFacts: {
+    text: string;
+    imageUrl: string;
+    imageHint: string;
+  }[];
+  highlights: {
+    attractions: { id: string; title: string; teaser: string; imageUrl: string; imageHint: string; detailsUrl: string; }[];
+    restaurants: { id: string; title: string; teaser: string; imageUrl: string; imageHint: string; detailsUrl: string; }[];
+    shopping: { id: string; title: string; teaser: string; imageUrl: string; imageHint: string; detailsUrl: string; }[];
+  };
+}
+
 
 export default function TravelClientPage({
   location,
@@ -67,7 +87,7 @@ export default function TravelClientPage({
                 alt="Historic visual of the location"
                 width={600}
                 height={400}
-                className="object-cover w-full h-full"
+                className="object-cover"
                 data-ai-hint={overview.history.imageHint}
               />
             </div>
@@ -100,7 +120,7 @@ export default function TravelClientPage({
                         alt={`Fun fact about ${location}`}
                         width={600}
                         height={400}
-                        className="object-cover w-full h-full"
+                        className="object-cover"
                         data-ai-hint={fact.imageHint}
                       />
                     </div>
