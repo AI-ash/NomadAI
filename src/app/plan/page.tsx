@@ -9,8 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { Terminal, Calendar as CalendarIcon } from 'lucide-react';
-import ReactMarkdown from 'react-markdown';
+import { Terminal, Calendar as CalendarIcon, Info } from 'lucide-react';
 import { SubmitButton } from '@/components/submit-button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Calendar } from '@/components/ui/calendar';
@@ -19,11 +18,9 @@ import { DateRange } from 'react-day-picker';
 import { cn } from '@/lib/utils';
 import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import ItineraryTimeline from '@/components/itinerary-timeline';
 
-const initialState = {
-  itinerary: '',
-  error: '',
-};
+const initialState = {};
 
 export default function PlanPage() {
   const [state, formAction] = useActionState(getPersonalizedItinerary, initialState);
@@ -156,34 +153,41 @@ export default function PlanPage() {
         </div>
 
         <div className="md:col-span-2">
-          <Card className="h-full">
-            <CardHeader>
-              <CardTitle>Your Personalized Itinerary</CardTitle>
-              <CardDescription>
-                Your AI-generated travel plan will appear below.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              {state.error && (
-                <Alert variant="destructive">
-                  <Terminal className="h-4 w-4" />
-                  <AlertTitle>Error</AlertTitle>
-                  <AlertDescription>{state.error}</AlertDescription>
-                </Alert>
-              )}
-              {state.itinerary ? (
-                <div className="prose prose-sm md:prose-base max-w-none prose-headings:font-headline prose-a:text-primary">
-                    <ReactMarkdown>{state.itinerary}</ReactMarkdown>
-                </div>
-              ) : (
-                !state.error && (
-                  <div className="text-center text-muted-foreground py-12">
-                    <p>Click "Generate Itinerary" to get started!</p>
-                  </div>
-                )
-              )}
-            </CardContent>
-          </Card>
+            <Card className="h-full">
+              <CardHeader>
+                <CardTitle>Your Personalized Itinerary</CardTitle>
+                <CardDescription>
+                  Your AI-generated travel plan will appear below.
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                {state.error && (
+                  <Alert variant="destructive">
+                    <Terminal className="h-4 w-4" />
+                    <AlertTitle>Error</AlertTitle>
+                    <AlertDescription>{state.error}</AlertDescription>
+                  </Alert>
+                )}
+                {state.itinerary?.note && (
+                   <Alert className="mb-6 bg-blue-50 border-blue-200">
+                    <Info className="h-4 w-4 text-blue-600" />
+                    <AlertTitle className="text-blue-800">A Note on Your Itinerary</AlertTitle>
+                    <AlertDescription className="text-blue-700">
+                      {state.itinerary.note}
+                    </AlertDescription>
+                  </Alert>
+                )}
+                {state.itinerary ? (
+                    <ItineraryTimeline itinerary={state.itinerary} />
+                ) : (
+                  !state.error && (
+                    <div className="text-center text-muted-foreground py-12">
+                      <p>Click "Generate Itinerary" to get started!</p>
+                    </div>
+                  )
+                )}
+              </CardContent>
+            </Card>
         </div>
       </div>
     </div>

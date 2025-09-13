@@ -3,6 +3,7 @@
 import {
   createPersonalizedItinerary,
   CreatePersonalizedItineraryInput,
+  Itinerary,
 } from '@/ai/flows/create-personalized-itinerary';
 import {
   getLocationFromCoords,
@@ -10,7 +11,7 @@ import {
 } from '@/ai/flows/get-location-from-coords';
 
 export type ItineraryState = {
-  itinerary?: string;
+  itinerary?: Itinerary;
   error?: string;
 };
 
@@ -38,7 +39,7 @@ export async function getPersonalizedItinerary(
 
   try {
     const result = await createPersonalizedItinerary(input);
-    return { itinerary: result.itinerary };
+    return { itinerary: result };
   } catch (error) {
     console.error(error);
     return { error: 'Failed to generate itinerary. Please try again.' };
