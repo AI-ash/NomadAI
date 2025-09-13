@@ -14,10 +14,16 @@ interface TripState {
 
 export const useTripStore = create<TripState>()(
   persist(
-    (set) => ({
+    (set, get) => ({
       location: '',
       highlights: [],
-      setLocation: (location) => set({ location, highlights: [] }), // Reset highlights when location changes
+      setLocation: (location) => {
+        if (get().location !== location) {
+          set({ location, highlights: [] }); // Only reset highlights if location changes
+        } else {
+          set({ location });
+        }
+      },
       addHighlight: (highlight) =>
         set((state) => ({
           highlights: [...state.highlights, highlight],
