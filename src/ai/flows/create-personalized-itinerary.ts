@@ -37,16 +37,21 @@ const personalizedItineraryPrompt = ai.definePrompt({
   name: 'personalizedItineraryPrompt',
   input: {schema: CreatePersonalizedItineraryInputSchema},
   output: {schema: CreatePersonalizedItineraryOutputSchema},
-  prompt: `You are a travel expert designing personalized itineraries.
+  prompt: `You are an expert travel agent and logistics specialist designing a practical and enjoyable personalized itinerary.
 
-  Create a detailed itinerary for {{location}}.
+  Your task is to create a detailed itinerary for {{location}}.
   {{#if startDate}}The trip starts on {{startDate}}.{{/if}}
   {{#if endDate}}The trip ends on {{endDate}}.{{/if}}
   {{#if tripPace}}The user prefers a {{tripPace}} pace for their trip. Adjust the number of activities and start times accordingly (e.g., later starts for 'Relaxed', more activities for 'Packed').{{/if}}
 
-  The user has expressed interest in the following places: {{#if selectedHighlights}} {{#each selectedHighlights}}{{{this}}}{{/each}} {{else}} a general tour {{/if}}.
+  The user has expressed interest in the following places: {{#if selectedHighlights}} {{#each selectedHighlights}}"{{{this}}}"{{/each}} {{else}} a general tour of the best spots{{/if}}.
 
-  Present the itinerary in a detailed, day-by-day markdown format. If a date range is provided, make the itinerary fit within those dates. Include suggested times, activity descriptions, and travel tips. If no highlights are selected, create a general-purpose itinerary.
+  **CRITICAL INSTRUCTIONS:**
+  1.  **Feasibility Check:** Analyze the user's selected highlights. Consider their geographic locations, typical opening hours, and reasonable travel times between them (including potential traffic).
+  2.  **Optimize the Plan:** If the user's request is not feasible (e.g., too many places in one day, locations are too far apart), do not just create the impossible itinerary. Instead, **create a revised, more practical itinerary.**
+  3.  **Explain Your Changes:** If you modify the user's plan, you MUST include a section at the top of the itinerary called "A Note on Your Itinerary" explaining *why* you made changes. For example: "I noticed some of the selected attractions were on opposite sides of the city, so I've grouped them by neighborhood to reduce your travel time." or "To fit in all your requests, I've scheduled a full day, but feel free to skip an activity if you prefer a more relaxed pace."
+  4.  **Provide Logistics:** For each activity, suggest a mode of transport (e.g., "Take the Metro Line 1", "a short 15-min walk", "a 20-min taxi ride").
+  5.  **Format:** Present the final itinerary in a detailed, day-by-day markdown format. If a date range is provided, make the itinerary fit within those dates. Include suggested times, activity descriptions, and travel tips.
 `,
 });
 
