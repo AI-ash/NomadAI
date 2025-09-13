@@ -17,10 +17,8 @@
 NomadAI is a smart web application that transforms the frustrating, time-consuming process of travel planning into a delightful, interactive experience. It leverages the power of generative AI to provide instant insights and build a fully personalized itinerary based on your unique interests and available time.
 
 ## ✨ Live Demo
-<div align="center">
-  <a href="https://studio--studio-2693852039-79f93.us-central1.hosted.app/" target="_blank">
-  </a>
-</div>
+[Live demo link](https://studio--studio-2693852039-79f93.us-central1.hosted.app/)
+
 
 ## 🤔 The Problem
 The average traveler spends **over 10 hours** planning a single trip, browsing dozens of websites. This information overload leads to decision fatigue and stress, taking the joy out of the pre-travel experience. Generic guides don't cater to personal tastes, and valuable vacation time is wasted on research instead of creating memories.
