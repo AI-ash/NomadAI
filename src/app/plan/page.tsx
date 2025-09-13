@@ -1,7 +1,7 @@
 // src/app/plan/page.tsx
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useActionState } from 'react';
 import { getPersonalizedItinerary } from '@/app/actions';
 import { useTripStore } from '@/store/use-trip-store';
@@ -24,7 +24,7 @@ const initialState = {};
 
 export default function PlanPage() {
   const [state, formAction] = useActionState(getPersonalizedItinerary, initialState);
-  const { location, highlights, setLocation } = useTripStore();
+  const { location, highlights } = useTripStore();
   const [date, setDate] = useState<DateRange | undefined>({
     from: new Date(),
     to: addDays(new Date(), 4),
@@ -36,14 +36,6 @@ export default function PlanPage() {
     const shopping = highlights.filter(h => h.category === 'Shopping');
     return { attractions, restaurants, shopping };
   }, [highlights]);
-
-  useEffect(() => {
-    const storedLocation = useTripStore.getState().location;
-    if (storedLocation) {
-        setLocation(storedLocation);
-    }
-  }, [setLocation]);
-
 
   return (
     <div className="bg-secondary/40 min-h-screen">
@@ -203,7 +195,8 @@ export default function PlanPage() {
                     <AlertTitle className="text-blue-800 dark:text-blue-300">A Note on Your Itinerary</AlertTitle>
                     <AlertDescription className="text-blue-700 dark:text-blue-400">
                       {state.itinerary.note}
-                    </AlertDescription>
+                    </Aler
+tDescription>
                   </Alert>
                 )}
                 {state.itinerary ? (
