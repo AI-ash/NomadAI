@@ -3,7 +3,6 @@
 
 import type { Itinerary } from '@/ai/flows/create-personalized-itinerary';
 import * as LucideIcons from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 
 // A type guard to check if a string is a valid Lucide icon name
 function isLucideIcon(name: string): name is keyof typeof LucideIcons {
@@ -27,38 +26,35 @@ export default function ItineraryTimeline({ itinerary }: { itinerary: Itinerary 
     }
 
     return (
-        <div className="space-y-8">
+        <div className="space-y-12">
             {itinerary.itinerary.map((day, dayIndex) => (
-                <Card key={dayIndex} className="overflow-hidden">
-                    <CardHeader>
-                       <CardTitle className="font-headline text-2xl">{day.title}</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                        <div className="relative pl-6">
-                            {/* Vertical line */}
-                            <div className="absolute left-8 top-0 h-full w-0.5 bg-border" />
-
-                            <div className="space-y-8">
-                                {day.events.map((event, eventIndex) => (
-                                    <div key={eventIndex} className="relative flex items-start">
-                                        {/* Icon and dot */}
-                                        <div className="absolute left-0 top-1 flex -translate-x-1/2 items-center justify-center">
-                                            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground">
-                                                <DynamicIcon name={event.icon} className="h-4 w-4" />
+                <div key={dayIndex} className="animate-fade-in-up" style={{ animationDelay: `${dayIndex * 0.1}s` }}>
+                    <h2 className="text-2xl font-bold tracking-tight mb-4 text-primary">{day.title}</h2>
+                    <div className="flow-root">
+                        <ul className="-mb-8">
+                            {day.events.map((event, eventIndex) => (
+                                <li key={eventIndex}>
+                                    <div className="relative pb-8">
+                                        {eventIndex !== day.events.length - 1 ? (
+                                            <span className="absolute left-5 top-5 -ml-px h-full w-0.5 bg-border" aria-hidden="true" />
+                                        ) : null}
+                                        <div className="relative flex items-start space-x-4">
+                                            <div>
+                                                <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center ring-8 ring-background">
+                                                    <DynamicIcon name={event.icon} className="h-5 w-5 text-primary" />
+                                                </div>
+                                            </div>
+                                            <div className="min-w-0 flex-1 pt-1.5">
+                                                <p className="text-sm font-semibold text-muted-foreground">{event.time}</p>
+                                                <p className="mt-0.5 text-base text-foreground">{event.description}</p>
                                             </div>
                                         </div>
-
-                                        {/* Content */}
-                                        <div className="pl-8">
-                                            <p className="font-semibold">{event.time}</p>
-                                            <p className="text-muted-foreground">{event.description}</p>
-                                        </div>
                                     </div>
-                                ))}
-                            </div>
-                        </div>
-                    </CardContent>
-                </Card>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                </div>
             ))}
         </div>
     )

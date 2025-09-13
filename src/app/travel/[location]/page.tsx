@@ -52,52 +52,57 @@ export default function TravelClientPage({
   }, [location, setLocation]);
 
   return (
-    <div className="container py-8">
-      <div className="mb-8 text-center">
-        <h1 className="font-headline text-4xl font-bold">
+    <div className="bg-secondary/20">
+    <div className="container py-12">
+      <div className="mb-12 text-center animate-fade-in-up">
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tighter">
           Welcome to {location}
         </h1>
-        <p className="text-muted-foreground text-lg mt-2">
-          Discover the stories and secrets of your next destination.
+        <p className="text-muted-foreground text-lg md:text-xl mt-2 max-w-3xl mx-auto">
+          Discover the stories, secrets, and must-see spots of your next destination.
         </p>
       </div>
 
-      <div className="space-y-12">
+      <div className="space-y-16">
         {/* History Section */}
-        <Card className="shadow-lg overflow-hidden w-full">
-          <div className="grid grid-cols-1 md:grid-cols-2">
-            <div className="p-6 flex flex-col justify-center">
-              <CardHeader className="p-0 pb-4">
-                <div className="flex items-center gap-4">
-                  <ScrollText className="h-6 w-6 text-accent" />
-                  <CardTitle className="font-headline text-2xl">
-                    A Glimpse into History
-                  </CardTitle>
-                </div>
-              </CardHeader>
-              <CardContent className="p-0">
-                <div className="prose prose-sm dark:prose-invert text-muted-foreground max-h-96 overflow-y-auto">
-                  <p>{overview.history.text}</p>
-                </div>
-              </CardContent>
-            </div>
-            <div className="relative min-h-[250px] md:min-h-0">
-              <Image
+        <div className="relative animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 items-center">
+            <div className="lg:col-span-2 relative aspect-video lg:aspect-[3/4] rounded-xl overflow-hidden shadow-2xl">
+               <Image
                 src={overview.history.imageUrl}
-                alt="Historic visual of the location"
+                alt={`Historic visual of ${location}`}
                 fill
                 className="object-cover"
                 data-ai-hint={overview.history.imageHint}
               />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+            </div>
+            <div className="lg:col-span-3">
+              <Card className="bg-transparent border-0 shadow-none">
+                <CardHeader>
+                  <div className="flex items-center gap-4">
+                    <ScrollText className="h-8 w-8 text-accent" />
+                    <CardTitle className="text-3xl font-bold tracking-tight">
+                      A Glimpse into History
+                    </CardTitle>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <div className="prose prose-lg dark:prose-invert text-muted-foreground max-w-none">
+                    <p>{overview.history.text}</p>
+                  </div>
+                </CardContent>
+              </Card>
             </div>
           </div>
-        </Card>
+        </div>
+
 
         {/* Fun Facts Section */}
-        <div className="space-y-6">
+        <div className="space-y-8 animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
           <div className="flex items-center gap-4">
-            <Lightbulb className="h-6 w-6 text-accent" />
-            <h2 className="font-headline text-2xl font-bold">Fun Facts</h2>
+            <Lightbulb className="h-8 w-8 text-accent" />
+            <h2 className="text-3xl font-bold tracking-tight">Did You Know?</h2>
           </div>
           <Carousel
              opts={{
@@ -106,13 +111,13 @@ export default function TravelClientPage({
             }}
             className="w-full"
           >
-            <CarouselContent>
+            <CarouselContent className="-ml-4">
               {overview.funFacts.map((fact, index) => (
                 <CarouselItem
                   key={index}
-                  className="md:basis-1/2 lg:basis-1/3"
+                  className="md:basis-1/2 lg:basis-1/3 pl-4"
                 >
-                  <Card className="shadow-lg overflow-hidden flex flex-col h-full m-1">
+                  <Card className="shadow-lg overflow-hidden flex flex-col h-full transition-transform hover:-translate-y-2 duration-300">
                     <div className="relative aspect-video w-full">
                       <Image
                         src={fact.imageUrl}
@@ -123,7 +128,7 @@ export default function TravelClientPage({
                       />
                     </div>
                     <CardContent className="p-4 flex-1">
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-base text-muted-foreground">
                         {fact.text}
                       </p>
                     </CardContent>
@@ -137,11 +142,14 @@ export default function TravelClientPage({
         </div>
 
         {/* Highlights Section */}
-        <HighlightsBrowser
-          location={location}
-          highlights={overview.highlights}
-        />
+        <div className="animate-fade-in-up" style={{ animationDelay: '0.6s' }}>
+          <HighlightsBrowser
+            location={location}
+            highlights={overview.highlights}
+          />
+        </div>
       </div>
+    </div>
     </div>
   );
 }
