@@ -3,11 +3,12 @@ import Image from 'next/image';
 import {
   generateLocationOverview,
   LocationOverview,
+  Highlight,
+  Highlights,
 } from '@/ai/flows/generate-location-overview';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Lightbulb, ScrollText } from 'lucide-react';
 import ItineraryGenerator from '@/components/itinerary-generator';
-import LocationHighlights from '@/components/location-highlights';
 import { Skeleton } from '@/components/ui/skeleton';
 
 function AIGeneratedContent({
@@ -59,10 +60,6 @@ function AIGeneratedContent({
           </p>
         </CardContent>
       </Card>
-      <LocationHighlights
-        location={overview.location}
-        highlights={overview.highlights}
-      />
     </>
   );
 }
@@ -100,9 +97,14 @@ function AIInfoSkeleton() {
 async function LocationInformation({ location }: { location: string }) {
   const overview = await generateLocationOverview({ location });
   return (
-    <div className="lg:col-span-1 space-y-8">
-      <AIGeneratedContent overview={{...overview, location}} />
-    </div>
+    <>
+      <div className="lg:col-span-2">
+        <ItineraryGenerator location={location} highlights={overview.highlights} />
+      </div>
+      <div className="lg:col-span-1 space-y-8">
+        <AIGeneratedContent overview={{...overview, location}} />
+      </div>
+    </>
   );
 }
 
@@ -125,10 +127,14 @@ export default function TravelPage({
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div className="lg:col-span-2">
-          <ItineraryGenerator location={location} />
-        </div>
-        <Suspense fallback={<AIInfoSkeleton />}>
+        <Suspense fallback={
+          <>
+            <div className="lg:col-span-2">
+              <Skeleton className="h-[600px] w-full" />
+            </div>
+            <AIInfoSkeleton />
+          </>
+        }>
           <LocationInformation location={location} />
         </Suspense>
       </div>

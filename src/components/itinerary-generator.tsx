@@ -1,12 +1,18 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
+import Image from "next/image";
 import { getPersonalizedItinerary, ItineraryState } from "@/app/actions";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "./ui/card";
 import { Button } from "./ui/button";
-import { Loader2, Sparkles } from "lucide-react";
+import { Loader2, Sparkles, Landmark, UtensilsCrossed, ShoppingBag } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "./ui/alert";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
+import { Checkbox } from "./ui/checkbox";
+import { Label } from "./ui/label";
+import type { Highlight, Highlights } from "@/ai/flows/generate-location-overview";
+
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -27,7 +33,37 @@ function SubmitButton() {
   );
 }
 
-export default function ItineraryGenerator({ location }: { location: string }) {
+function HighlightCard({ highlight }: { highlight: Highlight }) {
+  const id = `highlight-${highlight.id}`;
+  return (
+    <Card className="overflow-hidden transition-all has-[:checked]:ring-2 has-[:checked]:ring-primary">
+      <CardContent className="p-0">
+        <Label htmlFor={id} className="block relative cursor-pointer">
+          <div className="relative h-40 w-full">
+            <Image
+              src={highlight.imageUrl}
+              alt={highlight.title}
+              fill
+              className="object-cover"
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+              data-ai-hint={highlight.imageHint}
+            />
+             <div className="absolute top-2 right-2">
+              <Checkbox id={id} name="highlights" value={highlight.title} className="h-6 w-6 bg-background border-primary data-[state=checked]:bg-primary text-primary-foreground"/>
+            </div>
+          </div>
+          <div className="p-4">
+              <h3 className="font-bold text-lg font-headline">{highlight.title}</h3>
+              <p className="text-sm text-muted-foreground mt-1">{highlight.teaser}</p>
+          </div>
+        </Label>
+      </CardContent>
+    </Card>
+  );
+}
+
+
+export default function ItineraryGenerator({ location, highlights }: { location: string, highlights?: Highlights }) {
   const initialState: ItineraryState = {};
   const [state, formAction] = useActionState(getPersonalizedItinerary, initialState);
 
@@ -37,11 +73,40 @@ export default function ItineraryGenerator({ location }: { location: string }) {
         <form action={formAction}>
           <CardHeader>
             <CardTitle className="font-headline text-2xl">Create Your Personalized Itinerary</CardTitle>
-            <CardDescription>Click the button below to generate a trip plan based on the highlights.</CardDescription>
+            <CardDescription>Select the places you'd like to visit, then generate your custom trip plan.</CardDescription>
           </CardHeader>
-          <CardContent>
+          <CardContent className="space-y-4">
             <input type="hidden" name="location" value={location} />
-            {/* In the future, selected highlights will be passed here */}
+
+            <Tabs defaultValue="attractions" className="w-full">
+              <TabsList className="grid w-full grid-cols-3">
+                <TabsTrigger value="attractions">
+                  <Landmark className="mr-2 h-4 w-4" /> Attractions
+                </TabsTrigger>
+                <TabsTrigger value="restaurants">
+                  <UtensilsCrossed className="mr-2 h-4 w-4" /> Restaurants
+                </TabsTrigger>
+                <TabsTrigger value="shopping">
+                  <ShoppingBag className="mr-2 h-4 w-4" /> Shopping
+                </TabsTrigger>
+              </TabsList>
+              <TabsContent value="attractions" className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                {highlights?.attractions.map((item) => (
+                  <HighlightCard key={item.id} highlight={item} />
+                ))}
+              </TabsContent>
+              <TabsContent value="restaurants" className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                {highlights?.restaurants.map((item) => (
+                  <HighlightCard key={item.id} highlight={item} />
+                ))}
+              </TabsContent>
+              <TabsContent value="shopping" className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                {highlights?.shopping.map((item) => (
+                  <HighlightCard key={item.id} highlight={item} />
+                ))}
+              </TabsContent>
+            </Tabs>
+
             {state.error && (
               <Alert variant="destructive">
                 <AlertTitle>Error</AlertTitle>
