@@ -1,7 +1,7 @@
 // src/app/plan/page.tsx
 'use client';
 
-import { useEffect, useState, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useActionState } from 'react';
 import { getPersonalizedItinerary } from '@/app/actions';
 import { useTripStore } from '@/store/use-trip-store';
@@ -25,7 +25,6 @@ const initialState = {};
 export default function PlanPage() {
   const [state, formAction] = useActionState(getPersonalizedItinerary, initialState);
   const { location, highlights, setLocation } = useTripStore();
-  const [isClient, setIsClient] = useState(false);
   const [date, setDate] = useState<DateRange | undefined>({
     from: new Date(),
     to: addDays(new Date(), 4),
@@ -39,16 +38,13 @@ export default function PlanPage() {
   }, [highlights]);
 
   useEffect(() => {
-    setIsClient(true);
+    // This effect ensures that if the user navigates directly to this page,
+    // the location from storage is correctly loaded into the store's state.
     const storedLocation = useTripStore.getState().location;
     if (storedLocation) {
         setLocation(storedLocation);
     }
   }, [setLocation]);
-
-  if (!isClient) {
-    return null; // or a loading skeleton
-  }
 
   return (
     <div className="container py-8">

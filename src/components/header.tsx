@@ -3,26 +3,25 @@
 
 import Link from "next/link";
 import { useState, useEffect } from "react";
+import { usePathname } from 'next/navigation';
 import { Plane, BookOpenCheck } from "lucide-react";
 import { Button } from "./ui/button";
 import { useTripStore } from "@/store/use-trip-store";
 import type { Highlight } from "@/ai/flows/generate-location-overview";
 
 export default function Header() {
-  // Get the store's state and actions
   const highlightsFromStore = useTripStore((state) => state.highlights);
+  const pathname = usePathname();
   
-  // Local state to hold highlights, ensuring it's only populated on the client
   const [visibleHighlights, setVisibleHighlights] = useState<Highlight[]>([]);
   const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
-    // When the component mounts on the client, update the local state
-    // with the highlights from the Zustand store (which reads from sessionStorage).
     setVisibleHighlights(highlightsFromStore);
     setIsClient(true);
   }, [highlightsFromStore]);
 
+  const showPlanButton = isClient && visibleHighlights.length > 0 && pathname !== '/';
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -32,7 +31,7 @@ export default function Header() {
           <span className="font-bold font-headline text-lg">NomadAI</span>
         </Link>
         <nav className="flex items-center gap-2">
-          {isClient && visibleHighlights.length > 0 && (
+          {showPlanButton && (
             <Button asChild variant="ghost">
               <Link href="/plan">
                 <BookOpenCheck />
