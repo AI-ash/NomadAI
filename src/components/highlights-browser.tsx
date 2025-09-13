@@ -27,9 +27,9 @@ function HighlightCard({ highlight }: { highlight: Highlight }) {
           <Image
             src={highlight.imageUrl}
             alt={highlight.title}
-            fill
-            className="object-cover transition-transform duration-300 group-hover:scale-105"
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            width={600}
+            height={400}
+            className="object-cover w-full h-full transition-transform duration-300 group-hover:scale-105"
             data-ai-hint={highlight.imageHint}
           />
         </div>

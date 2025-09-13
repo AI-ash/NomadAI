@@ -19,12 +19,12 @@ import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
 import { findImage } from '@/services/image-service';
 
-const LocationOverviewInputSchema = z.object({
+export const LocationOverviewInputSchema = z.object({
   location: z.string().describe('The city or location to generate an overview for.'),
 });
 export type LocationOverviewInput = z.infer<typeof LocationOverviewInputSchema>;
 
-const HighlightSchema = z.object({
+export const HighlightSchema = z.object({
   id: z.string().describe("A unique slug-like ID for the highlight (e.g., 'paris-eiffel-tower')."),
   title: z.string().describe('The name of the highlight.'),
   teaser: z.string().describe('A short, engaging teaser about the highlight.'),
@@ -42,7 +42,7 @@ const HighlightWithImageSchema = HighlightSchema.extend({
 export type Highlight = z.infer<typeof HighlightWithImageSchema>;
 
 
-const HighlightsSchema = z.object({
+export const HighlightsSchema = z.object({
   attractions: z.array(HighlightSchema).describe('A list of 2-3 popular attractions.'),
   restaurants: z.array(HighlightSchema).describe('A list of 1-2 recommended restaurants.'),
   shopping: z.array(HighlightSchema).describe('A list of 1-2 notable shopping spots.'),
@@ -55,7 +55,7 @@ const HighlightsWithImageSchema = z.object({
 })
 export type Highlights = z.infer<typeof HighlightsWithImageSchema>;
 
-const FunFactSchema = z.object({
+export const FunFactSchema = z.object({
   text: z.string().describe('A surprising and interesting fun fact about the location.'),
   imageHint: z.string().describe('One or two keywords for a real image search related to the fun fact.')
 });
@@ -76,7 +76,7 @@ const LocationOverviewPromptOutputSchema = z.object({
 });
 
 
-const LocationOverviewOutputSchema = z.object({
+export const LocationOverviewOutputSchema = z.object({
     location: z.string(),
     history: z.object({
         text: z.string(),

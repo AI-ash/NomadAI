@@ -2,7 +2,6 @@
 'use client';
 import { useEffect } from 'react';
 import Image from 'next/image';
-import type { LocationOverview } from '@/ai/flows/generate-location-overview';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Lightbulb, ScrollText } from 'lucide-react';
 import HighlightsBrowser from '@/components/highlights-browser';
@@ -14,6 +13,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from '@/components/ui/carousel';
+import type { LocationOverview, Highlights } from '@/ai/flows/generate-location-overview';
 
 export default function TravelClientPage({
   location,
@@ -65,10 +65,10 @@ export default function TravelClientPage({
               <Image
                 src={overview.history.imageUrl}
                 alt="Historic visual of the location"
-                fill
-                className="object-cover"
+                width={600}
+                height={400}
+                className="object-cover w-full h-full"
                 data-ai-hint={overview.history.imageHint}
-                sizes="(max-width: 768px) 100vw, 50vw"
               />
             </div>
           </div>
@@ -81,9 +81,9 @@ export default function TravelClientPage({
             <h2 className="font-headline text-2xl font-bold">Fun Facts</h2>
           </div>
           <Carousel
-            opts={{
-              align: 'start',
-              loop: true,
+             opts={{
+                align: 'start',
+                loop: true,
             }}
             className="w-full"
           >
@@ -95,14 +95,14 @@ export default function TravelClientPage({
                 >
                   <div className="p-1">
                     <Card className="shadow-lg overflow-hidden flex flex-col h-full">
-                      <div className="relative h-48 w-full">
+                      <div className="relative aspect-video w-full">
                         <Image
                           src={fact.imageUrl}
                           alt={`Fun fact about ${location}`}
-                          fill
-                          className="object-cover"
+                          width={600}
+                          height={400}
+                          className="object-cover w-full h-full"
                           data-ai-hint={fact.imageHint}
-                          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                         />
                       </div>
                       <CardContent className="p-4 flex-1">
