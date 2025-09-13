@@ -1,7 +1,6 @@
 // src/lib/firebase-client.ts
 import { initializeApp, getApps, getApp, FirebaseApp } from "firebase/app";
-import { getAuth, GoogleAuthProvider, Auth } from "firebase/auth";
-import { getFirestore } from "firebase/firestore";
+import { getAuth, Auth } from "firebase/auth";
 
 // Your web app's Firebase configuration.
 const firebaseConfig = {
@@ -13,7 +12,6 @@ const firebaseConfig = {
   messagingSenderId: "365925704877"
 };
 
-// Initialize Firebase
 let app: FirebaseApp;
 if (getApps().length === 0) {
   app = initializeApp(firebaseConfig);
@@ -22,7 +20,5 @@ if (getApps().length === 0) {
 }
 
 const auth = getAuth(app);
-const googleProvider = new GoogleAuthProvider();
-const db = getFirestore(app);
 
-export { auth, googleProvider, db, app };
+export { auth, app };

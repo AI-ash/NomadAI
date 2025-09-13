@@ -2,13 +2,25 @@
 "use client";
 
 import { useState, useEffect, createContext, useContext, ReactNode } from "react";
-import { User, onAuthStateChanged, signInWithPopup, signOut as firebaseSignOut } from "firebase/auth";
-import { auth, googleProvider } from "@/lib/firebase-client";
+import {
+  User,
+  onAuthStateChanged,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut as firebaseSignOut,
+  AuthError
+} from "firebase/auth";
+import { auth } from "@/lib/firebase-client";
+
+// Define a more specific error type for auth functions
+type AuthResult = { success: true } | { success: false; error: string };
+
 
 interface AuthContextType {
   user: User | null;
   loading: boolean;
-  signInWithGoogle: () => Promise<void>;
+  signUp: (email: string, pass: string) => Promise<AuthResult>;
+  signIn: (email: string, pass: string) => Promise<AuthResult>;
   signOut: () => Promise<void>;
 }
 
@@ -26,13 +38,44 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     return () => unsubscribe();
   }, []);
 
-  const signInWithGoogle = async () => {
+  const getErrorMessage = (error: unknown): string => {
+    if (typeof error === 'object' && error !== null && 'code' in error) {
+      const authError = error as AuthError;
+      switch (authError.code) {
+        case 'auth/email-already-in-use':
+          return 'This email is already in use by another account.';
+        case 'auth/invalid-email':
+          return 'Please enter a valid email address.';
+        case 'auth/weak-password':
+          return 'The password is too weak. Please use at least 6 characters.';
+        case 'auth/wrong-password':
+        case 'auth/user-not-found':
+           return 'Invalid email or password. Please try again.';
+        default:
+          return 'An unexpected error occurred. Please try again.';
+      }
+    }
+    return 'An unexpected error occurred. Please try again.';
+  }
+
+  const signUp = async (email: string, pass: string): Promise<AuthResult> => {
     try {
-      await signInWithPopup(auth, googleProvider);
+      await createUserWithEmailAndPassword(auth, email, pass);
+      return { success: true };
     } catch (error) {
-      console.error("Error signing in with Google: ", error);
+      return { success: false, error: getErrorMessage(error) };
     }
   };
+
+  const signIn = async (email: string, pass: string): Promise<AuthResult> => {
+    try {
+      await signInWithEmailAndPassword(auth, email, pass);
+       return { success: true };
+    } catch (error) {
+      return { success: false, error: getErrorMessage(error) };
+    }
+  };
+
 
   const signOut = async () => {
     try {
@@ -43,7 +86,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, signInWithGoogle, signOut }}>
+    <AuthContext.Provider value={{ user, loading, signUp, signIn, signOut }}>
       {children}
     </AuthContext.Provider>
   );
