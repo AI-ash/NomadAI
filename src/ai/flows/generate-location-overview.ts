@@ -91,7 +91,7 @@ const locationOverviewPrompt = ai.definePrompt({
         - 1-2 recommended restaurants.
         - 1-2 notable shopping spots.
 
-    For each highlight, provide a unique ID, title, a short teaser, a picsum.photos URL (e.g., https://picsum.photos/seed/eiffeltower/600/400), a 1-2 word image hint for a real photo, and a valid URL for more details about the place (like an official website or Google Maps link).
+    For each highlight, you MUST provide a unique ID, title, a short teaser, a picsum.photos URL (e.g., https://picsum.photos/seed/eiffeltower/600/400), a 1-2 word image hint for a real photo, and a valid URL for more details about the place (like an official website or Google Maps link) as 'detailsUrl'. For example: "https://www.google.com/maps/search/?api=1&query=Eiffel+Tower".
   `,
 });
 
