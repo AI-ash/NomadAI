@@ -1,27 +1,122 @@
 // src/app/plan/page.tsx
+'use client';
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { useEffect, useState } from 'react';
+import { useFormState } from 'react-dom';
+import { getPersonalizedItinerary } from '@/app/actions';
+import { useTripStore } from '@/store/use-trip-store';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { Terminal } from 'lucide-react';
+import ReactMarkdown from 'react-markdown';
+import { SubmitButton } from '@/components/submit-button';
+
+const initialState = {
+  itinerary: '',
+  error: '',
+};
 
 export default function PlanPage() {
+  const [state, formAction] = useFormState(getPersonalizedItinerary, initialState);
+  const { location, highlights, setLocation } = useTripStore();
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+    // On mount, if the store has a location, ensure it's reflected in the input.
+    // This handles cases where the user navigates directly to the plan page.
+    const storedLocation = useTripStore.getState().location;
+    if (storedLocation) {
+        setLocation(storedLocation);
+    }
+  }, [setLocation]);
+
+  if (!isClient) {
+    return null; // or a loading skeleton
+  }
+
   return (
     <div className="container py-8">
       <div className="mb-6">
-        <h1 className="font-headline text-4xl font-bold">
-          Plan Your Trip
-        </h1>
+        <h1 className="font-headline text-4xl font-bold">Plan Your Trip</h1>
         <p className="text-muted-foreground text-lg">
           Review your selections and generate your personalized itinerary.
         </p>
       </div>
-      <Card>
-        <CardHeader>
-            <CardTitle className="font-headline text-2xl">Coming Soon</CardTitle>
-            <CardDescription>This is where you'll be able to see your selected highlights and finalize your trip details.</CardDescription>
-        </CardHeader>
-        <CardContent>
-            <p>Work in progress!</p>
-        </CardContent>
-      </Card>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="md:col-span-1 space-y-6">
+          <Card>
+            <CardHeader>
+              <CardTitle>Your Trip Details</CardTitle>
+              <CardDescription>
+                Confirm your destination and selections below.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <form action={formAction} className="space-y-4">
+                <Input type="hidden" name="location" value={location} />
+                {highlights.map((h) => (
+                  <Input type="hidden" key={h.id} name="highlights" value={h.title} />
+                ))}
+                
+                <div>
+                  <h3 className="font-medium mb-2">Location</h3>
+                  <p className="text-muted-foreground">{location || 'No location selected'}</p>
+                </div>
+                
+                <div>
+                    <h3 className="font-medium mb-2">Selected Highlights ({highlights.length})</h3>
+                    {highlights.length > 0 ? (
+                        <ul className="list-disc list-inside text-muted-foreground space-y-1 max-h-48 overflow-y-auto">
+                            {highlights.map(h => <li key={h.id}>{h.title}</li>)}
+                        </ul>
+                    ) : (
+                        <p className="text-sm text-muted-foreground">Go back to a travel page to select some highlights!</p>
+                    )}
+                </div>
+
+                <SubmitButton disabled={highlights.length === 0 || !location}>
+                  Generate Itinerary
+                </SubmitButton>
+              </form>
+            </CardContent>
+          </Card>
+        </div>
+
+        <div className="md:col-span-2">
+          <Card className="h-full">
+            <CardHeader>
+              <CardTitle>Your Personalized Itinerary</CardTitle>
+              <CardDescription>
+                Your AI-generated travel plan will appear below.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              {state.error && (
+                <Alert variant="destructive">
+                  <Terminal className="h-4 w-4" />
+                  <AlertTitle>Error</AlertTitle>
+                  <AlertDescription>{state.error}</AlertDescription>
+                </Alert>
+              )}
+              {state.itinerary ? (
+                <div className="prose prose-sm md:prose-base max-w-none prose-headings:font-headline prose-a:text-primary">
+                    <ReactMarkdown>{state.itinerary}</ReactMarkdown>
+                </div>
+              ) : (
+                !state.error && (
+                  <div className="text-center text-muted-foreground py-12">
+                    <p>Click "Generate Itinerary" to get started!</p>
+                  </div>
+                )
+              )}
+            </CardContent>
+          </Card>
+        </div>
+      </div>
     </div>
   );
 }

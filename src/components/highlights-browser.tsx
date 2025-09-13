@@ -2,17 +2,25 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "./ui/card";
+import { Card, CardContent } from "./ui/card";
 import { Button } from "./ui/button";
 import { Landmark, UtensilsCrossed, ShoppingBag, Plus, Check, Link as LinkIcon } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
-import { Checkbox } from "./ui/checkbox";
-import { Label } from "./ui/label";
 import type { Highlight, Highlights } from "@/ai/flows/generate-location-overview";
-
+import { useTripStore } from "@/store/use-trip-store";
 
 function HighlightCard({ highlight }: { highlight: Highlight }) {
-  const id = `highlight-${highlight.id}`;
+  const { highlights: selectedHighlights, addHighlight, removeHighlight } = useTripStore();
+  const isSelected = selectedHighlights.some(h => h.id === highlight.id);
+
+  const handleToggle = () => {
+    if (isSelected) {
+      removeHighlight(highlight.id);
+    } else {
+      addHighlight(highlight);
+    }
+  };
+
   return (
     <Card className="overflow-hidden group flex flex-col">
         <div className="relative h-40 w-full">
@@ -37,16 +45,15 @@ function HighlightCard({ highlight }: { highlight: Highlight }) {
                 Details
               </Link>
             </Button>
-            <Label
-              htmlFor={id}
-              className="flex items-center gap-2 text-sm font-medium rounded-md px-3 h-9 border border-input bg-background hover:bg-accent hover:text-accent-foreground has-[:checked]:bg-primary has-[:checked]:text-primary-foreground has-[:checked]:border-primary-foreground cursor-pointer transition-colors"
+            <Button
+              variant={isSelected ? 'default' : 'outline'}
+              size="sm"
+              onClick={handleToggle}
+              className="transition-colors"
             >
-              <Plus className="h-4 w-4 has-[:checked]:hidden" />
-              <Check className="h-4 w-4 hidden has-[:checked]:block" />
-              <span className="has-[:checked]:hidden">Add</span>
-              <span className="hidden has-[:checked]:block">Added</span>
-              <Checkbox id={id} name="highlights" value={highlight.title} className="sr-only"/>
-            </Label>
+              {isSelected ? <Check className="mr-2 h-4 w-4" /> : <Plus className="mr-2 h-4 w-4" />}
+              {isSelected ? "Added" : "Add"}
+            </Button>
           </div>
         </CardContent>
     </Card>
@@ -59,11 +66,7 @@ export default function HighlightsBrowser({ location, highlights }: { location: 
   return (
     <div className="space-y-8">
       <Card className="shadow-lg">
-          <CardHeader>
-            <CardTitle className="font-headline text-2xl">Explore {location}</CardTitle>
-            <CardDescription>Select the places you'd like to visit. You can finalize your trip on the 'Plan Trip' page.</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
+          <CardContent className="p-6">
             <Tabs defaultValue="attractions" className="w-full">
               <TabsList className="grid w-full grid-cols-3">
                 <TabsTrigger value="attractions">

@@ -1,4 +1,5 @@
-import { Suspense } from 'react';
+'use client';
+import { Suspense, useEffect } from 'react';
 import Image from 'next/image';
 import {
   generateLocationOverview,
@@ -8,7 +9,8 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Lightbulb, ScrollText } from 'lucide-react';
 import HighlightsBrowser from '@/components/highlights-browser';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Button } from '@/components/ui/button';
+import { useTripStore } from '@/store/use-trip-store';
+
 
 function AIGeneratedContent({
   overview,
@@ -92,7 +94,6 @@ function AIInfoSkeleton() {
   );
 }
 
-// Wrapper component to fetch data and pass it to the client component.
 async function LocationInformation({ location }: { location: string }) {
   const overview = await generateLocationOverview({ location });
   return (
@@ -107,12 +108,18 @@ async function LocationInformation({ location }: { location: string }) {
   );
 }
 
-export default async function TravelPage({
+export default function TravelPage({
   params,
 }: {
   params: { location: string };
 }) {
   const location = decodeURIComponent(params.location);
+  const setLocation = useTripStore(state => state.setLocation);
+
+  useEffect(() => {
+    setLocation(location);
+  }, [location, setLocation]);
+
 
   return (
     <div className="container py-8">
