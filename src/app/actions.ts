@@ -22,6 +22,7 @@ export async function getPersonalizedItinerary(
   const location = formData.get('location') as string;
   const startDate = formData.get('startDate') as string | undefined;
   const endDate = formData.get('endDate') as string | undefined;
+  const tripPace = formData.get('tripPace') as 'Relaxed' | 'Moderate' | 'Packed' | undefined;
 
   if (!location) {
     return { error: 'Location not provided.' };
@@ -32,6 +33,7 @@ export async function getPersonalizedItinerary(
     selectedHighlights,
     startDate,
     endDate,
+    tripPace
   };
 
   try {

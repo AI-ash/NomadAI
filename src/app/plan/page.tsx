@@ -17,6 +17,8 @@ import { Calendar } from '@/components/ui/calendar';
 import { format, addDays } from 'date-fns';
 import { DateRange } from 'react-day-picker';
 import { cn } from '@/lib/utils';
+import { Label } from '@/components/ui/label';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 
 const initialState = {
   itinerary: '',
@@ -114,6 +116,24 @@ export default function PlanPage() {
                         />
                       </PopoverContent>
                     </Popover>
+                  </div>
+                  
+                  <div className="space-y-2">
+                    <h3 className="font-medium">Trip Pace</h3>
+                     <RadioGroup defaultValue="Moderate" name="tripPace" className="flex space-x-4">
+                        <div className="flex items-center space-x-2">
+                            <RadioGroupItem value="Relaxed" id="r1" />
+                            <Label htmlFor="r1">Relaxed</Label>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                            <RadioGroupItem value="Moderate" id="r2" />
+                            <Label htmlFor="r2">Moderate</Label>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                            <RadioGroupItem value="Packed" id="r3" />
+                            <Label htmlFor="r3">Packed</Label>
+                        </div>
+                    </RadioGroup>
                   </div>
                 
                 <div>

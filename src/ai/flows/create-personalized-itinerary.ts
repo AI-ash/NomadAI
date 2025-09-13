@@ -19,6 +19,7 @@ const CreatePersonalizedItineraryInputSchema = z.object({
   selectedHighlights: z.array(z.string()).describe('A list of highlight titles the user is interested in.'),
   startDate: z.string().optional().describe('The start date of the trip in YYYY-MM-DD format.'),
   endDate: z.string().optional().describe('The end date of the trip in YYYY-MM-DD format.'),
+  tripPace: z.enum(['Relaxed', 'Moderate', 'Packed']).optional().describe('The desired pace of the trip.'),
 });
 export type CreatePersonalizedItineraryInput = z.infer<typeof CreatePersonalizedItineraryInputSchema>;
 
@@ -41,6 +42,7 @@ const personalizedItineraryPrompt = ai.definePrompt({
   Create a detailed itinerary for {{location}}.
   {{#if startDate}}The trip starts on {{startDate}}.{{/if}}
   {{#if endDate}}The trip ends on {{endDate}}.{{/if}}
+  {{#if tripPace}}The user prefers a {{tripPace}} pace for their trip. Adjust the number of activities and start times accordingly (e.g., later starts for 'Relaxed', more activities for 'Packed').{{/if}}
 
   The user has expressed interest in the following places: {{#if selectedHighlights}} {{#each selectedHighlights}}{{{this}}}{{/each}} {{else}} a general tour {{/if}}.
 
