@@ -20,6 +20,6 @@ const IMAGE_HEIGHT = 400;
 export async function findImage(query: string): Promise<string> {
   // We use Unsplash's source API to get a relevant random image.
   // The query is used as the search term.
-  constsearchTerm = query.replace(/\s+/g, ',').toLowerCase();
+  const searchTerm = query.replace(/\s+/g, ',').toLowerCase();
   return `https://source.unsplash.com/${IMAGE_WIDTH}x${IMAGE_HEIGHT}/?${searchTerm}`;
 }
