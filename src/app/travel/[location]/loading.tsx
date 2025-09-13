@@ -11,13 +11,13 @@ export default function Loading() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="lg:col-span-2 space-y-8">
           {/* Itinerary Form Skeleton */}
-          <Skeleton className="h-[500px] w-full" />
+          <Skeleton className="h-[200px] w-full" />
         </div>
         <div className="lg:col-span-1 space-y-8">
           {/* Fun Fact Skeleton */}
-          <Skeleton className="h-[150px] w-full" />
+          <Skeleton className="h-[250px] w-full" />
           {/* History Skeleton */}
-          <Skeleton className="h-[200px] w-full" />
+          <Skeleton className="h-[300px] w-full" />
           {/* Highlights Skeleton */}
           <Skeleton className="h-[400px] w-full" />
         </div>

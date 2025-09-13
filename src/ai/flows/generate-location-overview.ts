@@ -49,8 +49,16 @@ export type Highlights = z.infer<typeof HighlightsSchema>;
 
 const LocationOverviewOutputSchema = z.object({
   location: z.string().describe('The location that was used to generate this overview.'),
-  history: z.string().describe('A brief, engaging history of the location (2-3 paragraphs).'),
-  funFact: z.string().describe('A surprising and interesting fun fact about the location.'),
+  history: z.object({
+    text: z.string().describe('A brief, engaging history of the location (2-3 paragraphs).'),
+    imageUrl: z.string().describe("A placeholder image URL from picsum.photos for the history section, size 600x400."),
+    imageHint: z.string().describe('One or two keywords for a real image search related to the history.')
+  }),
+  funFact: z.object({
+    text: z.string().describe('A surprising and interesting fun fact about the location.'),
+    imageUrl: z.string().describe("A placeholder image URL from picsum.photos for the fun fact section, size 600x400."),
+    imageHint: z.string().describe('One or two keywords for a real image search related to the fun fact.')
+  }),
   highlights: HighlightsSchema,
 });
 export type LocationOverview = z.infer<typeof LocationOverviewOutputSchema>;
@@ -69,8 +77,14 @@ const locationOverviewPrompt = ai.definePrompt({
     You are a travel expert creating a compelling overview for a tourist visiting {{{location}}}.
 
     Generate the following content and also return the location provided as input:
-    1.  **History**: A brief, engaging history of the location (2-3 paragraphs).
-    2.  **Fun Fact**: A single, surprising, and interesting fun fact.
+    1.  **History**: An object containing:
+        - A brief, engaging history of the location (2-3 paragraphs) as 'text'.
+        - A picsum.photos URL (https://picsum.photos/seed/{seed}/600/400) for a relevant historical image as 'imageUrl'.
+        - A 1-2 word image hint for a real photo as 'imageHint'.
+    2.  **Fun Fact**: An object containing:
+        - A single, surprising, and interesting fun fact as 'text'.
+        - A picsum.photos URL (https://picsum.photos/seed/{seed}/600/400) for a relevant image as 'imageUrl'.
+        - A 1-2 word image hint for a real photo as 'imageHint'.
     3.  **Highlights**:
         - 2-3 popular attractions.
         - 1-2 recommended restaurants.

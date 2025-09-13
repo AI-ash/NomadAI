@@ -1,4 +1,5 @@
 import { Suspense } from 'react';
+import Image from 'next/image';
 import {
   generateLocationOverview,
   LocationOverview,
@@ -16,25 +17,45 @@ function AIGeneratedContent({
 }) {
   return (
     <>
-      <Card className="shadow-lg">
-        <CardHeader className="flex-row items-center gap-4 space-y-0">
+      <Card className="shadow-lg overflow-hidden">
+        <CardHeader className="flex-row items-center gap-4 space-y-0 pb-4">
           <Lightbulb className="h-6 w-6 text-accent" />
           <CardTitle className="font-headline text-xl">Fun Fact</CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-muted-foreground">{overview.funFact}</p>
+          <div className="relative h-48 w-full mb-4 rounded-md overflow-hidden">
+            <Image
+              src={overview.funFact.imageUrl}
+              alt="Fun fact visual"
+              fill
+              className="object-cover"
+              data-ai-hint={overview.funFact.imageHint}
+              sizes="(max-width: 1024px) 100vw, 33vw"
+            />
+          </div>
+          <p className="text-muted-foreground">{overview.funFact.text}</p>
         </CardContent>
       </Card>
-      <Card className="shadow-lg">
-        <CardHeader className="flex-row items-center gap-4 space-y-0">
+      <Card className="shadow-lg overflow-hidden">
+        <CardHeader className="flex-row items-center gap-4 space-y-0 pb-4">
           <ScrollText className="h-6 w-6 text-accent" />
           <CardTitle className="font-headline text-xl">
             A Glimpse into History
           </CardTitle>
         </CardHeader>
         <CardContent>
+           <div className="relative h-48 w-full mb-4 rounded-md overflow-hidden">
+            <Image
+              src={overview.history.imageUrl}
+              alt="Historical visual"
+              fill
+              className="object-cover"
+              data-ai-hint={overview.history.imageHint}
+              sizes="(max-width: 1024px) 100vw, 33vw"
+            />
+          </div>
           <p className="text-muted-foreground max-h-48 overflow-y-auto">
-            {overview.history}
+            {overview.history.text}
           </p>
         </CardContent>
       </Card>
@@ -54,6 +75,7 @@ function AIInfoSkeleton() {
           <Skeleton className="h-6 w-32" />
         </CardHeader>
         <CardContent>
+          <Skeleton className="h-48 w-full mb-4" />
           <Skeleton className="h-4 w-full" />
           <Skeleton className="h-4 w-3/4 mt-2" />
         </CardContent>
@@ -63,6 +85,7 @@ function AIInfoSkeleton() {
           <Skeleton className="h-6 w-48" />
         </CardHeader>
         <CardContent>
+          <Skeleton className="h-48 w-full mb-4" />
           <Skeleton className="h-4 w-full" />
           <Skeleton className="h-4 w-full mt-2" />
           <Skeleton className="h-4 w-5/6 mt-2" />
