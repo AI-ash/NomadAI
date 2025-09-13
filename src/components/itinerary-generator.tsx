@@ -4,25 +4,9 @@ import { useActionState, useState } from "react";
 import { useFormStatus } from "react-dom";
 import { getPersonalizedItinerary, ItineraryState } from "@/app/actions";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "./ui/card";
-import { Label } from "./ui/label";
-import { Checkbox } from "./ui/checkbox";
-import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
 import { Button } from "./ui/button";
-import { CalendarIcon, Loader2, Sparkles } from "lucide-react";
-import { Calendar } from "./ui/calendar";
-import { format } from "date-fns";
-import { Input } from "./ui/input";
+import { Loader2, Sparkles } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "./ui/alert";
-import { cn } from "@/lib/utils";
-
-const interests = [
-  { id: "history", label: "History" },
-  { id: "art", label: "Art & Culture" },
-  { id: "food", label: "Food" },
-  { id: "nature", label: "Nature & Parks" },
-  { id: "shopping", label: "Shopping" },
-  { id: "nightlife", label: "Nightlife" },
-];
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -46,7 +30,6 @@ function SubmitButton() {
 export default function ItineraryGenerator({ location }: { location: string }) {
   const initialState: ItineraryState = {};
   const [state, formAction] = useActionState(getPersonalizedItinerary, initialState);
-  const [date, setDate] = useState<Date>();
 
   return (
     <div className="space-y-8">
@@ -54,65 +37,17 @@ export default function ItineraryGenerator({ location }: { location: string }) {
         <form action={formAction}>
           <CardHeader>
             <CardTitle className="font-headline text-2xl">Create Your Personalized Itinerary</CardTitle>
-            <CardDescription>Tell us your preferences and we'll craft the perfect trip for you.</CardDescription>
+            <CardDescription>Click the button below to generate a trip plan based on the highlights.</CardDescription>
           </CardHeader>
-          <CardContent className="space-y-6">
+          <CardContent>
             <input type="hidden" name="location" value={location} />
-            
-            {/* Interests */}
-            <div className="space-y-2">
-              <Label className="font-bold">Interests</Label>
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                {interests.map((interest) => (
-                  <div key={interest.id} className="flex items-center space-x-2">
-                    <Checkbox id={interest.id} name="interests" value={interest.label} />
-                    <Label htmlFor={interest.id} className="font-normal text-sm">{interest.label}</Label>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Date and Duration */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="space-y-2">
-                <Label htmlFor="travelDate" className="font-bold">Travel Date</Label>
-                <Popover>
-                  <PopoverTrigger asChild>
-                    <Button
-                      variant={"outline"}
-                      className={cn(
-                        "w-full justify-start text-left font-normal",
-                        !date && "text-muted-foreground"
-                      )}
-                    >
-                      <CalendarIcon className="mr-2 h-4 w-4" />
-                      {date ? format(date, "PPP") : <span>Pick a date</span>}
-                    </Button>
-                  </PopoverTrigger>
-                  <PopoverContent className="w-auto p-0">
-                    <Calendar
-                      mode="single"
-                      selected={date}
-                      onSelect={setDate}
-                      initialFocus
-                    />
-                  </PopoverContent>
-                </Popover>
-                <input type="hidden" name="travelDate" value={date ? format(date, 'yyyy-MM-dd') : ''} />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="duration" className="font-bold">Duration (days)</Label>
-                <Input id="duration" name="duration" type="number" placeholder="e.g., 3" min="1" defaultValue={3} />
-              </div>
-            </div>
-
+            {/* In the future, selected highlights will be passed here */}
             {state.error && (
               <Alert variant="destructive">
                 <AlertTitle>Error</AlertTitle>
                 <AlertDescription>{state.error}</AlertDescription>
               </Alert>
             )}
-
           </CardContent>
           <CardFooter>
             <SubmitButton />

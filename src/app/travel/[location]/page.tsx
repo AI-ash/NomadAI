@@ -9,11 +9,9 @@ import ItineraryGenerator from '@/components/itinerary-generator';
 import LocationHighlights from '@/components/location-highlights';
 import { Skeleton } from '@/components/ui/skeleton';
 
-async function AIGeneratedContent({
-  location,
+function AIGeneratedContent({
   overview,
 }: {
-  location: string;
   overview: LocationOverview;
 }) {
   return (
@@ -41,7 +39,7 @@ async function AIGeneratedContent({
         </CardContent>
       </Card>
       <LocationHighlights
-        location={location}
+        location={overview.location}
         highlights={overview.highlights}
       />
     </>
@@ -70,6 +68,7 @@ function AIInfoSkeleton() {
           <Skeleton className="h-4 w-5/6 mt-2" />
         </CardContent>
       </Card>
+      <Skeleton className="h-[400px] w-full" />
     </div>
   );
 }
@@ -79,7 +78,7 @@ async function LocationInformation({ location }: { location: string }) {
   const overview = await generateLocationOverview({ location });
   return (
     <div className="lg:col-span-1 space-y-8">
-      <AIGeneratedContent location={location} overview={overview} />
+      <AIGeneratedContent overview={{...overview, location}} />
     </div>
   );
 }

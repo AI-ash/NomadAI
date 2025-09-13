@@ -1,15 +1,7 @@
 // src/app/actions.ts
 'use server';
 
-import { createPersonalizedItinerary } from '@/ai/flows/create-personalized-itinerary';
-import { z } from 'zod';
-
-const ItinerarySchema = z.object({
-  location: z.string(),
-  interests: z.array(z.string()).min(1, { message: 'Please select at least one interest.' }),
-  travelDate: z.string().min(1, { message: 'Please select a travel date.' }),
-  duration: z.coerce.number().int().positive({ message: 'Duration must be a positive number.' }),
-});
+import { createPersonalizedItinerary, CreatePersonalizedItineraryInput } from '@/ai/flows/create-personalized-itinerary';
 
 export type ItineraryState = {
   itinerary?: string;
@@ -20,25 +12,21 @@ export async function getPersonalizedItinerary(
   prevState: ItineraryState,
   formData: FormData
 ): Promise<ItineraryState> {
-  const interests = formData.getAll('interests') as string[];
-  const validatedFields = ItinerarySchema.safeParse({
-    location: formData.get('location'),
-    interests: interests,
-    travelDate: formData.get('travelDate'),
-    duration: formData.get('duration'),
-  });
+  // For now, we are not selecting highlights. This will be implemented later.
+  const selectedHighlights = formData.getAll('highlights') as string[];
+  const location = formData.get('location') as string;
 
-  if (!validatedFields.success) {
-    return {
-      error: validatedFields.error.flatten().fieldErrors.interests?.[0] || 
-             validatedFields.error.flatten().fieldErrors.travelDate?.[0] ||
-             validatedFields.error.flatten().fieldErrors.duration?.[0] ||
-             "Invalid form data."
-    };
+  if (!location) {
+    return { error: "Location not provided." };
   }
 
+  const input: CreatePersonalizedItineraryInput = {
+    location,
+    selectedHighlights,
+  };
+
   try {
-    const result = await createPersonalizedItinerary(validatedFields.data);
+    const result = await createPersonalizedItinerary(input);
     return { itinerary: result.itinerary };
   } catch (error) {
     console.error(error);

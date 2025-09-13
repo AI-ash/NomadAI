@@ -48,6 +48,7 @@ const HighlightsSchema = z.object({
 export type Highlights = z.infer<typeof HighlightsSchema>;
 
 const LocationOverviewOutputSchema = z.object({
+  location: z.string().describe('The location that was used to generate this overview.'),
   history: z.string().describe('A brief, engaging history of the location (2-3 paragraphs).'),
   funFact: z.string().describe('A surprising and interesting fun fact about the location.'),
   highlights: HighlightsSchema,
@@ -67,7 +68,7 @@ const locationOverviewPrompt = ai.definePrompt({
   prompt: `
     You are a travel expert creating a compelling overview for a tourist visiting {{{location}}}.
 
-    Generate the following content:
+    Generate the following content and also return the location provided as input:
     1.  **History**: A brief, engaging history of the location (2-3 paragraphs).
     2.  **Fun Fact**: A single, surprising, and interesting fun fact.
     3.  **Highlights**:
