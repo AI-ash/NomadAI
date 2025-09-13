@@ -25,7 +25,7 @@ export default function PlanPage() {
 
   useEffect(() => {
     setIsClient(true);
-    // On mount, if the store has a location, ensure it's reflected in the input.
+    // On mount, if the store has a location, ensure it's reflected.
     // This handles cases where the user navigates directly to the plan page.
     const storedLocation = useTripStore.getState().location;
     if (storedLocation) {
