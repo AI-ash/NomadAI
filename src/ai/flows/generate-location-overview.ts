@@ -31,7 +31,7 @@ const HighlightSchema = z.object({
   imageHint: z
     .string()
     .describe(
-      'One or two keywords for a real image search (e.g., "eiffel tower"). This is used as the query for the findImage tool.'
+      'One or two keywords for a real image search (e.g., "eiffel tower").'
     ),
   detailsUrl: z.string().url().describe("A URL to a page with more details about the highlight (e.g. Google Maps or official website)."),
 });
@@ -76,7 +76,7 @@ const LocationOverviewPromptOutputSchema = z.object({
 });
 
 
-export const LocationOverviewOutputSchema = z.object({
+const LocationOverviewOutputSchema = z.object({
     location: z.string(),
     history: z.object({
         text: z.string(),
