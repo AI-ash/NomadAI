@@ -6,8 +6,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Button } from "./ui/button";
 import { Landmark, UtensilsCrossed, ShoppingBag, Plus, Check, Link as LinkIcon } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
-import type { Highlight as BaseHighlight, Highlights } from "@/ai/flows/generate-location-overview";
-import { useTripStore, Highlight } from "@/store/use-trip-store";
+import type { Highlights, Highlight as BaseHighlight } from "@/ai/flows/generate-location-overview";
+import { useTripStore } from "@/store/use-trip-store";
 
 function HighlightCard({ highlight, category }: { highlight: BaseHighlight, category: 'Attractions' | 'Restaurants' | 'Shopping' }) {
   const { highlights: selectedHighlights, addHighlight, removeHighlight } = useTripStore();
