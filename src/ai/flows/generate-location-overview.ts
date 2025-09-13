@@ -6,7 +6,7 @@
  * This flow generates:
  * - A brief history of the location.
  * - A fun fact.
- * - Highlights including attractions, restaurants, and shopping spots, complete with image placeholders.
+ * - Highlights including attractions, restaurants, and shopping spots, complete with image placeholders and details URLs.
  *
  * @exports generateLocationOverview - The main function to trigger the location overview generation.
  * @exports LocationOverviewInput - The Zod schema for the input.
@@ -37,6 +37,7 @@ const HighlightSchema = z.object({
     .describe(
       'One or two keywords for a real image search (e.g., "eiffel tower").'
     ),
+  detailsUrl: z.string().url().describe("A URL to a page with more details about the highlight (e.g. Google Maps or official website)."),
 });
 export type Highlight = z.infer<typeof HighlightSchema>;
 
@@ -90,7 +91,7 @@ const locationOverviewPrompt = ai.definePrompt({
         - 1-2 recommended restaurants.
         - 1-2 notable shopping spots.
 
-    For each highlight, provide a unique ID, title, a short teaser, a picsum.photos URL (e.g., https://picsum.photos/seed/eiffeltower/600/400), and a 1-2 word image hint for a real photo.
+    For each highlight, provide a unique ID, title, a short teaser, a picsum.photos URL (e.g., https://picsum.photos/seed/eiffeltower/600/400), a 1-2 word image hint for a real photo, and a valid URL for more details about the place (like an official website or Google Maps link).
   `,
 });
 

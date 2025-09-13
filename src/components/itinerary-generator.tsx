@@ -3,10 +3,11 @@
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
 import Image from "next/image";
+import Link from "next/link";
 import { getPersonalizedItinerary, ItineraryState } from "@/app/actions";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "./ui/card";
 import { Button } from "./ui/button";
-import { Loader2, Sparkles, Landmark, UtensilsCrossed, ShoppingBag } from "lucide-react";
+import { Loader2, Sparkles, Landmark, UtensilsCrossed, ShoppingBag, Plus, Link as LinkIcon } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "./ui/alert";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
 import { Checkbox } from "./ui/checkbox";
@@ -36,28 +37,34 @@ function SubmitButton() {
 function HighlightCard({ highlight }: { highlight: Highlight }) {
   const id = `highlight-${highlight.id}`;
   return (
-    <Card className="overflow-hidden transition-all has-[:checked]:ring-2 has-[:checked]:ring-primary">
-      <CardContent className="p-0">
-        <Label htmlFor={id} className="block relative cursor-pointer">
-          <div className="relative h-40 w-full">
-            <Image
-              src={highlight.imageUrl}
-              alt={highlight.title}
-              fill
-              className="object-cover"
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-              data-ai-hint={highlight.imageHint}
-            />
-             <div className="absolute top-2 right-2">
-              <Checkbox id={id} name="highlights" value={highlight.title} className="h-6 w-6 bg-background border-primary data-[state=checked]:bg-primary text-primary-foreground"/>
+    <Card className="overflow-hidden group">
+        <div className="relative h-40 w-full">
+          <Image
+            src={highlight.imageUrl}
+            alt={highlight.title}
+            fill
+            className="object-cover"
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            data-ai-hint={highlight.imageHint}
+          />
+        </div>
+        <CardContent className="p-4 space-y-2">
+            <h3 className="font-bold text-lg font-headline">{highlight.title}</h3>
+            <p className="text-sm text-muted-foreground mt-1 h-10">{highlight.teaser}</p>
+            <div className="flex justify-between items-center pt-2">
+              <Button asChild variant="ghost" size="sm">
+                <Link href={highlight.detailsUrl} target="_blank">
+                  <LinkIcon className="mr-2" />
+                  Details
+                </Link>
+              </Button>
+              <Label htmlFor={id} className="flex items-center gap-2 text-sm font-medium rounded-md px-3 h-9 border border-input bg-background hover:bg-accent hover:text-accent-foreground has-[:checked]:bg-primary has-[:checked]:text-primary-foreground cursor-pointer">
+                <Plus className="h-4 w-4" />
+                Add
+                <Checkbox id={id} name="highlights" value={highlight.title} className="sr-only"/>
+              </Label>
             </div>
-          </div>
-          <div className="p-4">
-              <h3 className="font-bold text-lg font-headline">{highlight.title}</h3>
-              <p className="text-sm text-muted-foreground mt-1">{highlight.teaser}</p>
-          </div>
-        </Label>
-      </CardContent>
+        </CardContent>
     </Card>
   );
 }
