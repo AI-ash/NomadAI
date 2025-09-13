@@ -66,6 +66,7 @@ const personalizedItineraryPrompt = ai.definePrompt({
   3.  **Explain Your Changes:** If you modify the user's plan, you MUST include an explanation in the 'note' field of the output. For example: "I noticed some of the selected attractions were on opposite sides of the city, so I've grouped them by neighborhood to reduce your travel time." or "To fit in all your requests, I've scheduled a full day, but feel free to skip an activity if you prefer a more relaxed pace."
   4.  **Provide Logistics:** For each activity, suggest a mode of transport (e.g., "Take the Metro Line 1", "a short 15-min walk", "a 20-min taxi ride"). Represent this as a 'travel' type event in the day's event list.
   5.  **Structure the Output:** Create a structured itinerary. For each day, provide a title and a list of events. Each event must have a time, a description, a type ('activity', 'travel', 'meal', 'note'), and a relevant Lucide icon name. For example, for a museum visit, the icon could be 'Palace', for a meal, 'Utensils', and for travel, 'Bus' or 'Walk'.
+  6. **Single-Day Trips**: If the start and end dates are the same, create an itinerary for a single day. The day title should reflect that it is a one-day trip.
 `,
 });
 
