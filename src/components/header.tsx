@@ -1,7 +1,8 @@
 // src/components/header.tsx
 import Link from "next/link";
-import { Plane } from "lucide-react";
+import { Plane, BookOpenCheck } from "lucide-react";
 import { SignIn } from "./sign-in";
+import { Button } from "./ui/button";
 
 export default function Header() {
   return (
@@ -11,7 +12,15 @@ export default function Header() {
           <Plane className="h-6 w-6 text-primary" />
           <span className="font-bold font-headline text-lg">NomadAI</span>
         </Link>
-        <SignIn />
+        <nav className="flex items-center gap-2">
+          <Button asChild variant="ghost">
+            <Link href="/plan">
+              <BookOpenCheck />
+              <span className="hidden sm:inline-block sm:ml-2">Plan Trip</span>
+            </Link>
+          </Button>
+          <SignIn />
+        </nav>
       </div>
     </header>
   );

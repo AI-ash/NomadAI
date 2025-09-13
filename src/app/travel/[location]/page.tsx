@@ -6,8 +6,9 @@ import {
 } from '@/ai/flows/generate-location-overview';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Lightbulb, ScrollText } from 'lucide-react';
-import ItineraryGenerator from '@/components/itinerary-generator';
+import HighlightsBrowser from '@/components/highlights-browser';
 import { Skeleton } from '@/components/ui/skeleton';
+import { Button } from '@/components/ui/button';
 
 function AIGeneratedContent({
   overview,
@@ -97,7 +98,7 @@ async function LocationInformation({ location }: { location: string }) {
   return (
     <>
       <div className="lg:col-span-2">
-        <ItineraryGenerator location={location} highlights={overview.highlights} />
+        <HighlightsBrowser location={location} highlights={overview.highlights} />
       </div>
       <div className="lg:col-span-1 space-y-8">
         <AIGeneratedContent overview={overview} />
