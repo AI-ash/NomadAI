@@ -51,32 +51,39 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
           return 'The password is too weak. Please use at least 6 characters.';
         case 'auth/user-not-found':
         case 'auth/wrong-password':
+        case 'auth/invalid-credential':
            return 'Invalid email or password. Please try again.';
         default:
-          return 'An unexpected error occurred. Please try again.';
+          return 'An unexpected error occurred during authentication. Please try again.';
       }
     }
     return 'An unexpected error occurred. Please try again.';
   }
 
   const signUp = async (email: string, pass: string): Promise<AuthResult> => {
+    let user: User | null = null;
     try {
       const userCredential = await createUserWithEmailAndPassword(auth, email, pass);
-      const user = userCredential.user;
-
-      // Create a user document in Firestore
-      await setDoc(doc(db, "users", user.uid), {
-        email: user.email,
-        createdAt: serverTimestamp(),
-      });
-
-      return { success: true };
+      user = userCredential.user;
     } catch (error) {
       return { success: false, error: getErrorMessage(error) };
     }
+    
+    // After user is created in Auth, try to create them in Firestore
+    try {
+        await setDoc(doc(db, "users", user.uid), {
+            email: user.email,
+            createdAt: serverTimestamp(),
+          });
+          return { success: true };
+    } catch (error) {
+        // This can happen if firestore is not enabled.
+        console.error("Error saving user to firestore: ", error);
+        return { success: false, error: "Your account was created, but we failed to save your user profile. Please contact support." };
+    }
   };
 
-  const signIn = async (email: string, pass: string): Promise<AuthResult> => {
+  const signIn = async (email: string, pass:string): Promise<AuthResult> => {
     try {
       await signInWithEmailAndPassword(auth, email, pass);
        return { success: true };
