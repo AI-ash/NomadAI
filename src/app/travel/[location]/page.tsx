@@ -3,8 +3,6 @@ import Image from 'next/image';
 import {
   generateLocationOverview,
   LocationOverview,
-  Highlight,
-  Highlights,
 } from '@/ai/flows/generate-location-overview';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Lightbulb, ScrollText } from 'lucide-react';
@@ -102,7 +100,7 @@ async function LocationInformation({ location }: { location: string }) {
         <ItineraryGenerator location={location} highlights={overview.highlights} />
       </div>
       <div className="lg:col-span-1 space-y-8">
-        <AIGeneratedContent overview={{...overview, location}} />
+        <AIGeneratedContent overview={overview} />
       </div>
     </>
   );
