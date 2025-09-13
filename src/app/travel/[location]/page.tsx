@@ -85,8 +85,7 @@ export default function TravelClientPage({
               <Image
                 src={overview.history.imageUrl}
                 alt="Historic visual of the location"
-                width={600}
-                height={400}
+                fill
                 className="object-cover"
                 data-ai-hint={overview.history.imageHint}
               />
@@ -118,8 +117,7 @@ export default function TravelClientPage({
                       <Image
                         src={fact.imageUrl}
                         alt={`Fun fact about ${location}`}
-                        width={600}
-                        height={400}
+                        fill
                         className="object-cover"
                         data-ai-hint={fact.imageHint}
                       />

@@ -13,7 +13,6 @@
 
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
-import { findImage } from '@/services/image-service';
 
 const LocationOverviewInputSchema = z.object({
   location: z.string().describe('The city or location to generate an overview for.'),
@@ -128,33 +127,25 @@ const generateLocationOverviewFlow = ai.defineFlow(
         throw new Error("Unable to generate location overview");
     }
 
-    const historyImageUrl = await findImage(output.history.imageHint);
+    const historyImageUrl = `https://picsum.photos/seed/${output.history.imageHint.replace(/\s+/g, '-')}/600/400`;
 
-    const funFactsWithImages = await Promise.all(
-        output.funFacts.map(async (fact) => ({
-            ...fact,
-            imageUrl: await findImage(fact.imageHint)
-        }))
-    );
+    const funFactsWithImages = output.funFacts.map((fact) => ({
+        ...fact,
+        imageUrl: `https://picsum.photos/seed/${fact.imageHint.replace(/\s+/g, '-')}/600/400`
+    }));
 
-    const attractionsWithImages = await Promise.all(
-        output.highlights.attractions.map(async (highlight) => ({
-            ...highlight,
-            imageUrl: await findImage(highlight.imageHint)
-        }))
-    );
-    const restaurantsWithImages = await Promise.all(
-        output.highlights.restaurants.map(async (highlight) => ({
-            ...highlight,
-            imageUrl: await findImage(highlight.imageHint)
-        }))
-    );
-    const shoppingWithImages = await Promise.all(
-        output.highlights.shopping.map(async (highlight) => ({
-            ...highlight,
-            imageUrl: await findImage(highlight.imageHint)
-        }))
-    );
+    const attractionsWithImages = output.highlights.attractions.map((highlight) => ({
+        ...highlight,
+        imageUrl: `https://picsum.photos/seed/${highlight.imageHint.replace(/\s+/g, '-')}/600/400`
+    }));
+    const restaurantsWithImages = output.highlights.restaurants.map((highlight) => ({
+        ...highlight,
+        imageUrl: `https://picsum.photos/seed/${highlight.imageHint.replace(/\s+/g, '-')}/600/400`
+    }));
+    const shoppingWithImages = output.highlights.shopping.map((highlight) => ({
+        ...highlight,
+        imageUrl: `https://picsum.photos/seed/${highlight.imageHint.replace(/\s+/g, '-')}/600/400`
+    }));
 
     return {
         ...output,

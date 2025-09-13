@@ -4,8 +4,7 @@
 /**
  * @fileOverview A service for finding images.
  *
- * This service uses Unsplash's public source API to find real, high-quality
- * images based on a search query.
+ * This service uses picsum.photos to return a placeholder image based on a seed.
  */
 
 const IMAGE_WIDTH = 600;
@@ -15,11 +14,11 @@ const IMAGE_HEIGHT = 400;
  * Finds an image URL for a given query.
  *
  * @param query - The search query for the image (e.g., "eiffel tower").
- * @returns A promise that resolves to an image URL from Unsplash.
+ * @returns A promise that resolves to an image URL from picsum.photos.
  */
 export async function findImage(query: string): Promise<string> {
-  // We use Unsplash's source API to get a relevant random image.
-  // The query is used as the search term.
-  const searchTerm = query.replace(/\s+/g, ',').toLowerCase();
-  return `https://source.unsplash.com/${IMAGE_WIDTH}x${IMAGE_HEIGHT}/?${searchTerm}`;
+  // We use picsum.photos to get a seeded random image.
+  // The query is used as the seed.
+  const seed = query.replace(/\s+/g, '-').toLowerCase();
+  return `https://picsum.photos/seed/${seed}/${IMAGE_WIDTH}/${IMAGE_HEIGHT}`;
 }
