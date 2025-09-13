@@ -1,3 +1,58 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero",
+      "description": "Scenic travel background for hero section",
+      "imageUrl": "https://picsum.photos/seed/travel/1920/1080",
+      "imageHint": "travel landscape"
+    },
+    {
+      "id": "paris-attraction-1",
+      "description": "Eiffel Tower",
+      "imageUrl": "https://picsum.photos/seed/eiffel/600/400",
+      "imageHint": "eiffel tower"
+    },
+    {
+      "id": "paris-attraction-2",
+      "description": "Louvre Museum",
+      "imageUrl": "https://picsum.photos/seed/louvre/600/400",
+      "imageHint": "louvre museum"
+    },
+    {
+      "id": "paris-restaurant-1",
+      "description": "French bistro",
+      "imageUrl": "https://picsum.photos/seed/bistro/600/400",
+      "imageHint": "french bistro"
+    },
+    {
+      "id": "paris-shopping-1",
+      "description": "Parisian shopping street",
+      "imageUrl": "https://picsum.photos/seed/paris-shop/600/400",
+      "imageHint": "shopping street"
+    },
+    {
+      "id": "tokyo-attraction-1",
+      "description": "Senso-ji Temple",
+      "imageUrl": "https://picsum.photos/seed/sensoji/600/400",
+      "imageHint": "japanese temple"
+    },
+    {
+      "id": "tokyo-attraction-2",
+      "description": "Shibuya Crossing",
+      "imageUrl": "https://picsum.photos/seed/shibuya/600/400",
+      "imageHint": "busy street crossing"
+    },
+    {
+      "id": "tokyo-restaurant-1",
+      "description": "Ramen shop",
+      "imageUrl": "https://picsum.photos/seed/ramen/600/400",
+      "imageHint": "ramen bowl"
+    },
+    {
+      "id": "tokyo-shopping-1",
+      "description": "Ginza shopping district",
+      "imageUrl": "https://picsum.photos/seed/ginza/600/400",
+      "imageHint": "city shopping"
+    }
+  ]
 }
