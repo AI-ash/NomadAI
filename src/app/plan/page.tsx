@@ -2,7 +2,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useFormState } from 'react-dom';
+import { useActionState } from 'react';
 import { getPersonalizedItinerary } from '@/app/actions';
 import { useTripStore } from '@/store/use-trip-store';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -19,7 +19,7 @@ const initialState = {
 };
 
 export default function PlanPage() {
-  const [state, formAction] = useFormState(getPersonalizedItinerary, initialState);
+  const [state, formAction] = useActionState(getPersonalizedItinerary, initialState);
   const { location, highlights, setLocation } = useTripStore();
   const [isClient, setIsClient] = useState(false);
 
