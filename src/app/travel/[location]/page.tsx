@@ -13,7 +13,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from '@/components/ui/carousel';
-import type { LocationOverview, Highlights } from '@/ai/flows/generate-location-overview';
+import type { LocationOverview } from '@/ai/flows/generate-location-overview';
 
 export default function TravelClientPage({
   location,
