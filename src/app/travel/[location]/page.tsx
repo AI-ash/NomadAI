@@ -83,6 +83,7 @@ export default function TravelClientPage({
           <Carousel
             opts={{
               align: 'start',
+              loop: true,
             }}
             className="w-full"
           >
