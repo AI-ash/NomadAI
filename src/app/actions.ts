@@ -1,7 +1,13 @@
-// src/app/actions.ts
 'use server';
 
-import { createPersonalizedItinerary, CreatePersonalizedItineraryInput } from '@/ai/flows/create-personalized-itinerary';
+import {
+  createPersonalizedItinerary,
+  CreatePersonalizedItineraryInput,
+} from '@/ai/flows/create-personalized-itinerary';
+import {
+  getLocationFromCoords,
+  GetLocationFromCoordsInput,
+} from '@/ai/flows/get-location-from-coords';
 
 export type ItineraryState = {
   itinerary?: string;
@@ -12,12 +18,11 @@ export async function getPersonalizedItinerary(
   prevState: ItineraryState,
   formData: FormData
 ): Promise<ItineraryState> {
-  // For now, we are not selecting highlights. This will be implemented later.
   const selectedHighlights = formData.getAll('highlights') as string[];
   const location = formData.get('location') as string;
 
   if (!location) {
-    return { error: "Location not provided." };
+    return { error: 'Location not provided.' };
   }
 
   const input: CreatePersonalizedItineraryInput = {
@@ -31,5 +36,26 @@ export async function getPersonalizedItinerary(
   } catch (error) {
     console.error(error);
     return { error: 'Failed to generate itinerary. Please try again.' };
+  }
+}
+
+export type GeolocationState = {
+  city?: string;
+  error?: string;
+};
+
+export async function fetchCityFromCoords(
+  input: GetLocationFromCoordsInput
+): Promise<GeolocationState> {
+  if (!input.latitude || !input.longitude) {
+    return { error: 'Coordinates not provided.' };
+  }
+
+  try {
+    const result = await getLocationFromCoords(input);
+    return { city: result.city };
+  } catch (error) {
+    console.error(error);
+    return { error: 'Failed to determine city. Please try again.' };
   }
 }

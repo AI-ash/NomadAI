@@ -1,3 +1,4 @@
+// src/components/location-search.tsx
 "use client";
 
 import { useState } from "react";
@@ -5,17 +6,62 @@ import { useRouter } from "next/navigation";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Input } from "./ui/input";
 import { Button } from "./ui/button";
-import { MapPin } from "lucide-react";
+import { MapPin, LocateFixed, Loader2 } from "lucide-react";
+import { fetchCityFromCoords } from "@/app/actions";
+import { useToast } from "@/hooks/use-toast";
 
 export default function LocationSearch() {
   const [location, setLocation] = useState("");
+  const [isLocating, setIsLocating] = useState(false);
   const router = useRouter();
+  const { toast } = useToast();
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (location.trim()) {
       router.push(`/travel/${encodeURIComponent(location.trim())}`);
     }
+  };
+
+  const handleGeolocate = () => {
+    if (!navigator.geolocation) {
+      toast({
+        variant: "destructive",
+        title: "Geolocation Error",
+        description: "Geolocation is not supported by your browser.",
+      });
+      return;
+    }
+
+    setIsLocating(true);
+    navigator.geolocation.getCurrentPosition(
+      async (position) => {
+        const { latitude, longitude } = position.coords;
+        const result = await fetchCityFromCoords({ latitude, longitude });
+        setIsLocating(false);
+        if (result.city) {
+          setLocation(result.city);
+          toast({
+            title: "Location Found!",
+            description: `Now exploring ${result.city}.`,
+          });
+        } else {
+          toast({
+            variant: "destructive",
+            title: "Geolocation Error",
+            description: result.error || "Could not determine your city.",
+          });
+        }
+      },
+      (error) => {
+        setIsLocating(false);
+        toast({
+          variant: "destructive",
+          title: "Geolocation Error",
+          description: error.message || "Unable to retrieve your location.",
+        });
+      }
+    );
   };
 
   return (
@@ -38,9 +84,25 @@ export default function LocationSearch() {
               aria-label="Location"
             />
           </div>
-          <Button type="submit" size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
-            Start Exploring
-          </Button>
+          <div className="flex gap-2">
+             <Button
+              type="button"
+              variant="outline"
+              onClick={handleGeolocate}
+              disabled={isLocating}
+              className="w-1/3 bg-card/80 border-white/40"
+            >
+              {isLocating ? (
+                <Loader2 className="animate-spin" />
+              ) : (
+                <LocateFixed />
+              )}
+               <span className="sr-only">Use my current location</span>
+            </Button>
+            <Button type="submit" size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90 w-2/3">
+              Start Exploring
+            </Button>
+          </div>
         </form>
       </CardContent>
     </Card>
