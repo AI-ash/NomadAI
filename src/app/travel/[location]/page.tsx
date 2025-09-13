@@ -44,7 +44,7 @@ function AIGeneratedContent({ overview }: { overview: LocationOverview }) {
                   <item.icon className="h-6 w-6 text-accent" />
                   <CardTitle className="font-headline text-xl">{item.title}</CardTitle>
                 </CardHeader>
-                <CardContent className="flex flex-col flex-1">
+                <CardContent className="flex flex-col flex-1 p-4">
                   <div className="relative h-48 w-full mb-4 rounded-md overflow-hidden">
                     <Image
                       src={item.imageUrl}
@@ -56,7 +56,7 @@ function AIGeneratedContent({ overview }: { overview: LocationOverview }) {
                     />
                   </div>
                   <div className="prose prose-sm dark:prose-invert max-h-48 overflow-y-auto text-muted-foreground flex-1">
-                    {item.text}
+                    <p>{item.text}</p>
                   </div>
                 </CardContent>
               </Card>

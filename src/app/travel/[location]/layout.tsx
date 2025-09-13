@@ -18,15 +18,17 @@ function AIInfoSkeleton() {
 function LoadingFallback({ location }: { location: string }) {
   return (
     <div className="container py-8">
-      <div className="mb-6">
+      <div className="mb-8 text-center">
         <h1 className="font-headline text-4xl font-bold">
           Welcome to {location}
         </h1>
-        <p className="text-muted-foreground text-lg">
-          Your next adventure starts here.
+        <p className="text-muted-foreground text-lg mt-2">
+          Discover the stories and secrets of your next destination.
         </p>
       </div>
-      <AIInfoSkeleton />
+      <div className="mb-12">
+        <AIInfoSkeleton />
+      </div>
       <div className="mt-12">
         <Skeleton className="h-[400px] w-full" />
       </div>
