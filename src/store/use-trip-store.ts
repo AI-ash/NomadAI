@@ -1,7 +1,12 @@
 // src/store/use-trip-store.ts
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
-import type { Highlight } from '@/ai/flows/generate-location-overview';
+import type { Highlight as BaseHighlight } from '@/ai/flows/generate-location-overview';
+
+// Extend the base Highlight to include a category
+export type Highlight = BaseHighlight & {
+  category: 'Attractions' | 'Restaurants' | 'Shopping';
+};
 
 interface TripState {
   location: string;

@@ -6,10 +6,10 @@ import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Button } from "./ui/button";
 import { Landmark, UtensilsCrossed, ShoppingBag, Plus, Check, Link as LinkIcon } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
-import type { Highlight, Highlights } from "@/ai/flows/generate-location-overview";
-import { useTripStore } from "@/store/use-trip-store";
+import type { Highlight as BaseHighlight, Highlights } from "@/ai/flows/generate-location-overview";
+import { useTripStore, Highlight } from "@/store/use-trip-store";
 
-function HighlightCard({ highlight }: { highlight: Highlight }) {
+function HighlightCard({ highlight, category }: { highlight: BaseHighlight, category: 'Attractions' | 'Restaurants' | 'Shopping' }) {
   const { highlights: selectedHighlights, addHighlight, removeHighlight } = useTripStore();
   const isSelected = selectedHighlights.some(h => h.id === highlight.id);
 
@@ -17,7 +17,7 @@ function HighlightCard({ highlight }: { highlight: Highlight }) {
     if (isSelected) {
       removeHighlight(highlight.id);
     } else {
-      addHighlight(highlight);
+      addHighlight({ ...highlight, category });
     }
   };
 
@@ -84,17 +84,17 @@ export default function HighlightsBrowser({ location, highlights }: { location: 
               </TabsList>
               <TabsContent value="attractions" className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {highlights?.attractions.map((item) => (
-                  <HighlightCard key={item.id} highlight={item} />
+                  <HighlightCard key={item.id} highlight={item} category="Attractions" />
                 ))}
               </TabsContent>
               <TabsContent value="restaurants" className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {highlights?.restaurants.map((item) => (
-                  <HighlightCard key={item.id} highlight={item} />
+                  <HighlightCard key={item.id} highlight={item} category="Restaurants" />
                 ))}
               </TabsContent>
               <TabsContent value="shopping" className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {highlights?.shopping.map((item) => (
-                  <HighlightCard key={item.id} highlight={item} />
+                  <HighlightCard key={item.id} highlight={item} category="Shopping" />
                 ))}
               </TabsContent>
             </Tabs>

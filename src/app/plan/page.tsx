@@ -1,7 +1,7 @@
 // src/app/plan/page.tsx
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import { useActionState } from 'react';
 import { getPersonalizedItinerary } from '@/app/actions';
 import { useTripStore } from '@/store/use-trip-store';
@@ -9,7 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { Terminal, Calendar as CalendarIcon, Info } from 'lucide-react';
+import { Terminal, Calendar as CalendarIcon, Info, Landmark, UtensilsCrossed, ShoppingBag } from 'lucide-react';
 import { SubmitButton } from '@/components/submit-button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Calendar } from '@/components/ui/calendar';
@@ -30,6 +30,13 @@ export default function PlanPage() {
     from: new Date(),
     to: addDays(new Date(), 4),
   });
+
+  const categorizedHighlights = useMemo(() => {
+    const attractions = highlights.filter(h => h.category === 'Attractions');
+    const restaurants = highlights.filter(h => h.category === 'Restaurants');
+    const shopping = highlights.filter(h => h.category === 'Shopping');
+    return { attractions, restaurants, shopping };
+  }, [highlights]);
 
   useEffect(() => {
     setIsClient(true);
@@ -138,10 +145,31 @@ export default function PlanPage() {
                 <div>
                     <Label className="font-medium text-sm mb-2">Selected Highlights ({highlights.length})</Label>
                     {highlights.length > 0 ? (
-                        <div className="mt-2 rounded-md border max-h-48 overflow-y-auto">
-                            <ul className="divide-y divide-border text-sm text-muted-foreground">
-                                {highlights.map(h => <li key={h.id} className="px-3 py-2">{h.title}</li>)}
-                            </ul>
+                        <div className="mt-2 rounded-md border max-h-60 overflow-y-auto space-y-4 p-3">
+                            {categorizedHighlights.attractions.length > 0 && (
+                                <div>
+                                    <h4 className="flex items-center text-sm font-semibold mb-1"><Landmark className="mr-2 h-4 w-4" /> Attractions</h4>
+                                    <ul className="divide-y divide-border text-sm text-muted-foreground">
+                                        {categorizedHighlights.attractions.map(h => <li key={h.id} className="px-3 py-2">{h.title}</li>)}
+                                    </ul>
+                                </div>
+                            )}
+                            {categorizedHighlights.restaurants.length > 0 && (
+                                <div>
+                                    <h4 className="flex items-center text-sm font-semibold mb-1"><UtensilsCrossed className="mr-2 h-4 w-4" /> Restaurants</h4>
+                                    <ul className="divide-y divide-border text-sm text-muted-foreground">
+                                        {categorizedHighlights.restaurants.map(h => <li key={h.id} className="px-3 py-2">{h.title}</li>)}
+                                    </ul>
+                                </div>
+                            )}
+                            {categorizedHighlights.shopping.length > 0 && (
+                                <div>
+                                    <h4 className="flex items-center text-sm font-semibold mb-1"><ShoppingBag className="mr-2 h-4 w-4" /> Shopping</h4>
+                                    <ul className="divide-y divide-border text-sm text-muted-foreground">
+                                        {categorizedHighlights.shopping.map(h => <li key={h.id} className="px-3 py-2">{h.title}</li>)}
+                                    </ul>
+                                </div>
+                            )}
                         </div>
                     ) : (
                         <p className="text-sm text-muted-foreground mt-2">Go back to a travel page to select some highlights!</p>
