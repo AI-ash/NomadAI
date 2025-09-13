@@ -1,6 +1,7 @@
 "use client";
 
-import { useFormState, useFormStatus } from "react-dom";
+import { useActionState, useState } from "react";
+import { useFormStatus } from "react-dom";
 import { getPersonalizedItinerary, ItineraryState } from "@/app/actions";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "./ui/card";
 import { Label } from "./ui/label";
@@ -11,7 +12,6 @@ import { CalendarIcon, Loader2, Sparkles } from "lucide-react";
 import { Calendar } from "./ui/calendar";
 import { format } from "date-fns";
 import { Input } from "./ui/input";
-import { useEffect, useState } from "react";
 import { Alert, AlertDescription, AlertTitle } from "./ui/alert";
 import { cn } from "@/lib/utils";
 
@@ -45,13 +45,13 @@ function SubmitButton() {
 
 export default function ItineraryGenerator({ location }: { location: string }) {
   const initialState: ItineraryState = {};
-  const [state, dispatch] = useFormState(getPersonalizedItinerary, initialState);
+  const [state, formAction] = useActionState(getPersonalizedItinerary, initialState);
   const [date, setDate] = useState<Date>();
 
   return (
     <div className="space-y-8">
       <Card className="shadow-lg">
-        <form action={dispatch}>
+        <form action={formAction}>
           <CardHeader>
             <CardTitle className="font-headline text-2xl">Create Your Personalized Itinerary</CardTitle>
             <CardDescription>Tell us your preferences and we'll craft the perfect trip for you.</CardDescription>
