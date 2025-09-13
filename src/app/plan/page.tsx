@@ -67,9 +67,9 @@ export default function PlanPage() {
                 {highlights.map((h) => (
                   <Input type="hidden" key={h.id} name="highlights" value={h.title} />
                 ))}
-                 {date?.from && <Input type="hidden" name="startDate" value={format(date.from, 'yyyy-MM-dd')} />}
-                {date?.to && <Input type="hidden" name="endDate" value={format(date.to, 'yyyy-MM-dd')} />}
-                
+                {date?.from && <Input type="hidden" name="startDate" value={format(date.from, 'yyyy-MM-dd')} />}
+                {date?.from && <Input type="hidden" name="endDate" value={format(date.to ?? date.from, 'yyyy-MM-dd')} />}
+
                 <div>
                   <Label className="font-medium text-sm">Location</Label>
                   <p className="text-muted-foreground mt-1">{location || 'No location selected'}</p>
@@ -114,7 +114,7 @@ export default function PlanPage() {
                       </PopoverContent>
                     </Popover>
                   </div>
-                  
+
                   <div className="space-y-3">
                     <Label className="font-medium text-sm">Trip Pace</Label>
                      <RadioGroup defaultValue="Moderate" name="tripPace" className="flex flex-wrap gap-x-4 gap-y-2">
@@ -132,7 +132,7 @@ export default function PlanPage() {
                         </div>
                     </RadioGroup>
                   </div>
-                
+
                 <div>
                     <Label className="font-medium text-sm mb-2">Selected Highlights ({highlights.length})</Label>
                     {highlights.length > 0 ? (

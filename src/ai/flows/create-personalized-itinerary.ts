@@ -55,7 +55,7 @@ const personalizedItineraryPrompt = ai.definePrompt({
 
   Your task is to create a detailed itinerary for {{location}}.
   {{#if startDate}}The trip starts on {{startDate}}.{{/if}}
-  {{#if endDate}}The trip ends on {{endDate}}.{{/if}}
+  {{#if endDate}}The trip ends on {{endDate}}. If the start and end dates are the same, it is a one-day trip.{{/if}}
   {{#if tripPace}}The user prefers a {{tripPace}} pace for their trip. Adjust the number of activities and start times accordingly (e.g., later starts for 'Relaxed', more activities for 'Packed').{{/if}}
 
   The user has expressed interest in the following places: {{#if selectedHighlights}} {{#each selectedHighlights}}"{{{this}}}"{{/each}} {{else}} a general tour of the best spots{{/if}}.
