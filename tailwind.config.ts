@@ -10,7 +10,7 @@ export default {
   theme: {
     container: {
       center: true,
-      padding: "2rem",
+      padding: "1rem",
       screens: {
         "2xl": "1400px",
       },
@@ -103,6 +103,14 @@ export default {
             transform: 'translateY(0)',
           },
         },
+        'fade-in': {
+            "0%": {
+                opacity: "0",
+            },
+            "100%": {
+                opacity: "1",
+            },
+        },
         'zoom': {
           '0%': { transform: 'scale(1)' },
           '100%': { transform: 'scale(1.1)' },
@@ -117,6 +125,7 @@ export default {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
         'fade-in-up': 'fade-in-up 0.8s ease-out forwards',
+        'fade-in': 'fade-in 0.5s ease-out forwards',
         'zoom': 'zoom 15s ease-out forwards',
         'fly': 'fly 3s ease-in-out infinite',
       },

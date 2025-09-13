@@ -53,17 +53,17 @@ export default function TravelClientPage({
 
   return (
     <div className="bg-secondary/20">
-    <div className="container py-12">
-      <div className="mb-12 text-center animate-fade-in-up">
+    <div className="container py-8 md:py-12">
+      <div className="mb-8 md:mb-12 text-center animate-fade-in-up">
         <h1 className="text-4xl md:text-5xl font-bold tracking-tighter">
           Welcome to {location}
         </h1>
-        <p className="text-muted-foreground text-lg md:text-xl mt-2 max-w-3xl mx-auto">
+        <p className="text-muted-foreground text-base md:text-xl mt-2 max-w-3xl mx-auto">
           Discover the stories, secrets, and must-see spots of your next destination.
         </p>
       </div>
 
-      <div className="space-y-16">
+      <div className="space-y-12 md:space-y-16">
         {/* History Section */}
         <div className="relative animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 items-center">
@@ -88,7 +88,7 @@ export default function TravelClientPage({
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <div className="prose prose-lg dark:prose-invert text-muted-foreground max-w-none">
+                  <div className="prose prose-base md:prose-lg dark:prose-invert text-muted-foreground max-w-none">
                     <p>{overview.history.text}</p>
                   </div>
                 </CardContent>
@@ -115,7 +115,7 @@ export default function TravelClientPage({
               {overview.funFacts.map((fact, index) => (
                 <CarouselItem
                   key={index}
-                  className="md:basis-1/2 lg:basis-1/3 pl-4"
+                  className="sm:basis-1/2 lg:basis-1/3 pl-4"
                 >
                   <Card className="shadow-lg overflow-hidden flex flex-col h-full transition-transform hover:-translate-y-2 duration-300">
                     <div className="relative aspect-video w-full">

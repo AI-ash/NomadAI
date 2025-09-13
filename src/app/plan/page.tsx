@@ -47,10 +47,10 @@ export default function PlanPage() {
 
   return (
     <div className="bg-secondary/40 min-h-screen">
-      <div className="container py-12">
+      <div className="container py-8 md:py-12">
         <div className="mb-8 animate-fade-in-up">
-          <h1 className="text-4xl font-bold tracking-tighter">Plan Your Custom Trip</h1>
-          <p className="text-muted-foreground text-lg mt-1">
+          <h1 className="text-3xl md:text-4xl font-bold tracking-tighter">Plan Your Custom Trip</h1>
+          <p className="text-muted-foreground text-base md:text-lg mt-1">
             Fine-tune your selections and let our AI craft your perfect itinerary.
           </p>
         </div>
@@ -184,7 +184,7 @@ export default function PlanPage() {
           <div className="lg:col-span-2">
             <div className="h-full">
               <CardHeader className="pl-0 pb-4">
-                <CardTitle className="text-3xl font-bold tracking-tighter">Your Personalized Itinerary</CardTitle>
+                <CardTitle className="text-2xl md:text-3xl font-bold tracking-tighter">Your Personalized Itinerary</CardTitle>
                 <CardDescription>
                   Your AI-generated travel plan will appear below.
                 </CardDescription>

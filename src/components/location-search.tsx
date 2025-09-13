@@ -66,7 +66,7 @@ export default function LocationSearch() {
 
   return (
     <Card className="mt-8 w-full max-w-lg bg-white/10 backdrop-blur-lg border-white/20 text-white shadow-2xl animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
-      <CardContent className="p-4">
+      <CardContent className="p-2 sm:p-4">
         <form onSubmit={handleSubmit} className="flex items-center gap-2">
           <div className="relative flex-1">
             <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-white/50" />
@@ -75,7 +75,7 @@ export default function LocationSearch() {
               placeholder="e.g., Paris, Tokyo, New York"
               value={location}
               onChange={(e) => setLocation(e.target.value)}
-              className="pl-10 text-base bg-white/10 border-white/30 placeholder:text-white/60 focus:bg-white/20 focus:ring-accent h-14"
+              className="pl-10 text-base bg-white/10 border-white/30 placeholder:text-white/60 focus:bg-white/20 focus:ring-accent h-12 md:h-14"
               aria-label="Location"
             />
           </div>
@@ -85,7 +85,7 @@ export default function LocationSearch() {
             size="icon"
             onClick={handleGeolocate}
             disabled={isLocating}
-            className="h-14 w-14 hover:bg-white/20"
+            className="h-12 w-12 md:h-14 md:w-14 hover:bg-white/20"
           >
             {isLocating ? (
               <Loader2 className="animate-spin" />
@@ -94,7 +94,7 @@ export default function LocationSearch() {
             )}
               <span className="sr-only">Use my current location</span>
           </Button>
-          <Button type="submit" size="icon" className="bg-accent text-accent-foreground hover:bg-accent/90 h-14 w-14">
+          <Button type="submit" size="icon" className="bg-accent text-accent-foreground hover:bg-accent/90 h-12 w-12 md:h-14 md:w-14">
             <Search/>
             <span className="sr-only">Start Exploring</span>
           </Button>

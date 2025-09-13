@@ -65,16 +65,16 @@ function HighlightCard({ highlight, category }: { highlight: BaseHighlight, cate
 export default function HighlightsBrowser({ location, highlights }: { location: string, highlights?: Highlights }) {
 
   return (
-    <div className="space-y-8 py-12 bg-background rounded-2xl">
-      <div className="text-center">
+    <div className="space-y-8 py-8 md:py-12 bg-background rounded-2xl">
+      <div className="text-center px-4">
         <div className="flex items-center justify-center gap-3 text-primary">
           <Compass/>
           <h2 className="text-3xl font-bold tracking-tight">Explore Highlights</h2>
         </div>
-        <p className="mt-2 text-lg text-muted-foreground">Select your favorite spots to build your custom itinerary.</p>
+        <p className="mt-2 text-base md:text-lg text-muted-foreground">Select your favorite spots to build your custom itinerary.</p>
       </div>
 
-      <div className="px-6">
+      <div className="px-2 sm:px-6">
         <Tabs defaultValue="attractions" className="w-full">
           <TabsList className="grid w-full grid-cols-1 sm:grid-cols-3 h-auto sm:h-12">
             <TabsTrigger value="attractions" className="py-2.5">
