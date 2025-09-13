@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Card, CardContent } from "./ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Button } from "./ui/button";
 import { Landmark, UtensilsCrossed, ShoppingBag, Plus, Check, Link as LinkIcon } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
@@ -66,6 +66,9 @@ export default function HighlightsBrowser({ location, highlights }: { location: 
   return (
     <div className="space-y-8">
       <Card className="shadow-lg">
+          <CardHeader>
+            <CardTitle className="font-headline text-2xl text-center">Ready to Plan? Explore Highlights</CardTitle>
+          </CardHeader>
           <CardContent className="p-6">
             <Tabs defaultValue="attractions" className="w-full">
               <TabsList className="grid w-full grid-cols-3">
