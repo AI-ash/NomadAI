@@ -3,7 +3,7 @@ import Image from "next/image";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
 import { Landmark, ShoppingBag, UtensilsCrossed } from "lucide-react";
-import { Highlight, Highlights, mockHighlights } from "@/data/mock-highlights";
+import type { Highlight, Highlights } from "@/ai/flows/generate-location-overview";
 
 function HighlightCard({ highlight }: { highlight: Highlight }) {
   return (
@@ -28,8 +28,7 @@ function HighlightCard({ highlight }: { highlight: Highlight }) {
   );
 }
 
-export default function LocationHighlights({ location }: { location: string }) {
-  const highlights: Highlights | undefined = mockHighlights[location.toLowerCase()];
+export default function LocationHighlights({ location, highlights }: { location: string, highlights?: Highlights }) {
 
   if (!highlights) {
     return (

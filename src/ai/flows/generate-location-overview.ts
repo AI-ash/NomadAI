@@ -1,0 +1,92 @@
+// src/ai/flows/generate-location-overview.ts
+'use server';
+/**
+ * @fileOverview A flow to generate a comprehensive overview of a location.
+ *
+ * This flow generates:
+ * - A brief history of the location.
+ * - A fun fact.
+ * - Highlights including attractions, restaurants, and shopping spots, complete with image placeholders.
+ *
+ * @exports generateLocationOverview - The main function to trigger the location overview generation.
+ * @exports LocationOverviewInput - The Zod schema for the input.
+ * @exports LocationOverview - The TypeScript type for the output.
+ * @exports Highlight - The TypeScript type for a single highlight item.
+ * @exports Highlights - The TypeScript type for the collection of highlights.
+ */
+
+import { ai } from '@/ai/genkit';
+import { z } from 'genkit';
+
+const LocationOverviewInputSchema = z.object({
+  location: z.string().describe('The city or location to generate an overview for.'),
+});
+export type LocationOverviewInput = z.infer<typeof LocationOverviewInputSchema>;
+
+const HighlightSchema = z.object({
+  id: z.string().describe("A unique slug-like ID for the highlight (e.g., 'paris-eiffel-tower')."),
+  title: z.string().describe('The name of the highlight.'),
+  teaser: z.string().describe('A short, engaging teaser about the highlight.'),
+  imageUrl: z
+    .string()
+    .describe(
+      "A placeholder image URL from picsum.photos, in the format 'https://picsum.photos/seed/{seed}/{width}/{height}'. Use a relevant keyword for the seed."
+    ),
+  imageHint: z
+    .string()
+    .describe(
+      'One or two keywords for a real image search (e.g., "eiffel tower").'
+    ),
+});
+export type Highlight = z.infer<typeof HighlightSchema>;
+
+const HighlightsSchema = z.object({
+  attractions: z.array(HighlightSchema).describe('A list of 2-3 popular attractions.'),
+  restaurants: z.array(HighlightSchema).describe('A list of 1-2 recommended restaurants.'),
+  shopping: z.array(HighlightSchema).describe('A list of 1-2 notable shopping spots.'),
+});
+export type Highlights = z.infer<typeof HighlightsSchema>;
+
+const LocationOverviewOutputSchema = z.object({
+  history: z.string().describe('A brief, engaging history of the location (2-3 paragraphs).'),
+  funFact: z.string().describe('A surprising and interesting fun fact about the location.'),
+  highlights: HighlightsSchema,
+});
+export type LocationOverview = z.infer<typeof LocationOverviewOutputSchema>;
+
+export async function generateLocationOverview(
+  input: LocationOverviewInput
+): Promise<LocationOverview> {
+  return generateLocationOverviewFlow(input);
+}
+
+const locationOverviewPrompt = ai.definePrompt({
+  name: 'locationOverviewPrompt',
+  input: { schema: LocationOverviewInputSchema },
+  output: { schema: LocationOverviewOutputSchema },
+  prompt: `
+    You are a travel expert creating a compelling overview for a tourist visiting {{{location}}}.
+
+    Generate the following content:
+    1.  **History**: A brief, engaging history of the location (2-3 paragraphs).
+    2.  **Fun Fact**: A single, surprising, and interesting fun fact.
+    3.  **Highlights**:
+        - 2-3 popular attractions.
+        - 1-2 recommended restaurants.
+        - 1-2 notable shopping spots.
+
+    For each highlight, provide a unique ID, title, a short teaser, a picsum.photos URL (e.g., https://picsum.photos/seed/eiffeltower/600/400), and a 1-2 word image hint for a real photo.
+  `,
+});
+
+const generateLocationOverviewFlow = ai.defineFlow(
+  {
+    name: 'generateLocationOverviewFlow',
+    inputSchema: LocationOverviewInputSchema,
+    outputSchema: LocationOverviewOutputSchema,
+  },
+  async (input) => {
+    const { output } = await locationOverviewPrompt(input);
+    return output!;
+  }
+);
