@@ -17,6 +17,8 @@ import {z} from 'genkit';
 const CreatePersonalizedItineraryInputSchema = z.object({
   location: z.string().describe('The city or location for the itinerary.'),
   selectedHighlights: z.array(z.string()).describe('A list of highlight titles the user is interested in.'),
+  startDate: z.string().optional().describe('The start date of the trip in YYYY-MM-DD format.'),
+  endDate: z.string().optional().describe('The end date of the trip in YYYY-MM-DD format.'),
 });
 export type CreatePersonalizedItineraryInput = z.infer<typeof CreatePersonalizedItineraryInputSchema>;
 
@@ -36,9 +38,13 @@ const personalizedItineraryPrompt = ai.definePrompt({
   output: {schema: CreatePersonalizedItineraryOutputSchema},
   prompt: `You are a travel expert designing personalized itineraries.
 
-  Create a detailed itinerary for {{location}}. The user has expressed interest in the following places: {{#if selectedHighlights}} {{#each selectedHighlights}}{{{this}}}{{/each}} {{else}} a general tour {{/if}}.
+  Create a detailed itinerary for {{location}}.
+  {{#if startDate}}The trip starts on {{startDate}}.{{/if}}
+  {{#if endDate}}The trip ends on {{endDate}}.{{/if}}
 
-  Present the itinerary in a detailed, day-by-day markdown format. Include suggested times, activity descriptions, and travel tips. If no highlights are selected, create a general-purpose itinerary.
+  The user has expressed interest in the following places: {{#if selectedHighlights}} {{#each selectedHighlights}}{{{this}}}{{/each}} {{else}} a general tour {{/if}}.
+
+  Present the itinerary in a detailed, day-by-day markdown format. If a date range is provided, make the itinerary fit within those dates. Include suggested times, activity descriptions, and travel tips. If no highlights are selected, create a general-purpose itinerary.
 `,
 });
 

@@ -20,6 +20,8 @@ export async function getPersonalizedItinerary(
 ): Promise<ItineraryState> {
   const selectedHighlights = formData.getAll('highlights') as string[];
   const location = formData.get('location') as string;
+  const startDate = formData.get('startDate') as string | undefined;
+  const endDate = formData.get('endDate') as string | undefined;
 
   if (!location) {
     return { error: 'Location not provided.' };
@@ -28,6 +30,8 @@ export async function getPersonalizedItinerary(
   const input: CreatePersonalizedItineraryInput = {
     location,
     selectedHighlights,
+    startDate,
+    endDate,
   };
 
   try {

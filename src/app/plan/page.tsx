@@ -9,9 +9,14 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { Terminal } from 'lucide-react';
+import { Terminal, Calendar as CalendarIcon } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import { SubmitButton } from '@/components/submit-button';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Calendar } from '@/components/ui/calendar';
+import { format, addDays } from 'date-fns';
+import { DateRange } from 'react-day-picker';
+import { cn } from '@/lib/utils';
 
 const initialState = {
   itinerary: '',
@@ -22,11 +27,13 @@ export default function PlanPage() {
   const [state, formAction] = useActionState(getPersonalizedItinerary, initialState);
   const { location, highlights, setLocation } = useTripStore();
   const [isClient, setIsClient] = useState(false);
+  const [date, setDate] = useState<DateRange | undefined>({
+    from: new Date(),
+    to: addDays(new Date(), 4),
+  });
 
   useEffect(() => {
     setIsClient(true);
-    // On mount, if the store has a location, ensure it's reflected.
-    // This handles cases where the user navigates directly to the plan page.
     const storedLocation = useTripStore.getState().location;
     if (storedLocation) {
         setLocation(storedLocation);
@@ -61,11 +68,53 @@ export default function PlanPage() {
                 {highlights.map((h) => (
                   <Input type="hidden" key={h.id} name="highlights" value={h.title} />
                 ))}
+                 {date?.from && <Input type="hidden" name="startDate" value={format(date.from, 'yyyy-MM-dd')} />}
+                {date?.to && <Input type="hidden" name="endDate" value={format(date.to, 'yyyy-MM-dd')} />}
                 
                 <div>
                   <h3 className="font-medium mb-2">Location</h3>
                   <p className="text-muted-foreground">{location || 'No location selected'}</p>
                 </div>
+
+                <div className="space-y-2">
+                  <h3 className="font-medium">Trip Dates</h3>
+                    <Popover>
+                      <PopoverTrigger asChild>
+                        <Button
+                          id="date"
+                          variant={'outline'}
+                          className={cn(
+                            'w-full justify-start text-left font-normal',
+                            !date && 'text-muted-foreground'
+                          )}
+                        >
+                          <CalendarIcon className="mr-2 h-4 w-4" />
+                          {date?.from ? (
+                            date.to ? (
+                              <>
+                                {format(date.from, 'LLL dd, y')} -{' '}
+                                {format(date.to, 'LLL dd, y')}
+                              </>
+                            ) : (
+                              format(date.from, 'LLL dd, y')
+                            )
+                          ) : (
+                            <span>Pick a date</span>
+                          )}
+                        </Button>
+                      </PopoverTrigger>
+                      <PopoverContent className="w-auto p-0" align="start">
+                        <Calendar
+                          initialFocus
+                          mode="range"
+                          defaultMonth={date?.from}
+                          selected={date}
+                          onSelect={setDate}
+                          numberOfMonths={2}
+                        />
+                      </PopoverContent>
+                    </Popover>
+                  </div>
                 
                 <div>
                     <h3 className="font-medium mb-2">Selected Highlights ({highlights.length})</h3>
